@@ -4,80 +4,106 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Bendita Taça — Harmonização</title>
-<meta property="og:title" content="Bendita Taça — Qual vinho combina com o seu momento?"/>
-<meta property="og:description" content="Descubra a uva ideal para o seu momento em 5 perguntas."/>
+<meta property="og:title" content="Bendita Taça — Harmonização de vinho e comida"/>
+<meta property="og:description" content="Descubra o vinho ideal para o seu momento, ou o prato ideal para o vinho que você tem."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet"/>
 <style>
+  :root{
+    --bg:#F5EDE8;
+    --card:#FBF6F2;
+    --text:#3D2314;
+    --muted:#8a6252;
+    --line:#dcc9bd;
+    --accent:#7B4A2D;
+    --accent-soft:#c47a50;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{min-height:100%;background:#1a0f0a}
-  body{font-family:'Jost',sans-serif;font-weight:300;color:#f0e8e0;display:flex;justify-content:center;padding:2rem 1rem 4rem}
+  html,body{min-height:100%;background:var(--bg)}
+  body{font-family:'Jost',sans-serif;font-weight:300;color:var(--text);display:flex;justify-content:center;padding:2rem 1rem 4rem}
   .container{width:100%;max-width:480px}
 
-  /* grain overlay */
-  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:var(--accent);opacity:.7;text-transform:uppercase;text-align:center;padding-top:1.75rem;margin-bottom:2rem}
 
-  .logo{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:#c9908070;text-transform:uppercase;text-align:center;padding-top:1.75rem;margin-bottom:2rem;position:relative;z-index:1}
+  .progress-bar{display:flex;gap:5px;margin-bottom:2rem}
+  .pd{height:2px;flex:1;background:var(--line);border-radius:1px;transition:background .6s}
+  .pd.done{background:var(--accent-soft)}
 
-  .progress-bar{display:flex;gap:5px;margin-bottom:2rem;position:relative;z-index:1}
-  .pd{height:1px;flex:1;background:#3a2018;border-radius:1px;transition:background .6s}
-  .pd.done{background:#c47a50}
-
-  .screen{display:none;animation:fadeIn .5s ease;position:relative;z-index:1}
+  .screen{display:none;animation:fadeIn .5s ease}
   .screen.active{display:block}
   @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
-  .divider{width:32px;height:1px;background:#c47a50;margin:0 auto 1.5rem;opacity:.4}
+  .divider{width:32px;height:1px;background:var(--accent-soft);margin:0 auto 1.5rem;opacity:.6}
 
   /* INTRO */
   .intro-screen{text-align:center;padding-top:1rem}
   .big-icon{font-size:48px;display:block;margin-bottom:1.25rem}
-  .intro-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-style:italic;color:#f0e8e0;margin-bottom:.6rem;line-height:1.3}
-  .intro-sub{font-size:14px;color:#9a7060;line-height:1.7;margin-bottom:2rem}
+  .intro-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-style:italic;color:var(--text);margin-bottom:.6rem;line-height:1.3}
+  .intro-sub{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:2rem}
+  .mode-btn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s}
+  .mode-btn:hover{border-color:var(--accent-soft);background:#fff}
+  .mode-title{display:block;font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:var(--text);margin-bottom:.25rem}
+  .mode-desc{display:block;font-size:13px;color:var(--muted);line-height:1.5}
 
   /* QUIZ */
-  .ql{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#c47a50;margin-bottom:.75rem;opacity:.8}
-  .qt{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.4;color:#f0e8e0;margin-bottom:1.75rem;font-weight:400}
+  .ql{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:.75rem}
+  .qt{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.4;color:var(--text);margin-bottom:1.75rem;font-weight:400}
 
-  /* categoria */
-  .cat-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#c47a5080;margin:1.25rem 0 .5rem;padding-left:2px}
+  .cat-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-soft);margin:1.25rem 0 .5rem;padding-left:2px}
   .cat-label:first-child{margin-top:0}
 
   .opts{display:flex;flex-direction:column;gap:8px}
-  .ob{background:rgba(255,255,255,.03);border:1px solid #3a2018;border-radius:10px;padding:13px 16px;text-align:left;font-family:'Jost',sans-serif;font-weight:300;font-size:14px;color:#c8b8a8;cursor:pointer;transition:all .2s;line-height:1.4;width:100%}
-  .ob:hover{border-color:#c47a50;background:rgba(196,122,80,.06);color:#f0e8e0}
-  .ob.selected{border-color:#c47a50;background:rgba(196,122,80,.1);color:#f0e8e0}
+  .ob{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px;text-align:left;font-family:'Jost',sans-serif;font-weight:300;font-size:14px;color:var(--text);cursor:pointer;transition:all .2s;line-height:1.4;width:100%}
+  .ob:hover{border-color:var(--accent-soft);background:#fff}
+  .ob.selected{border-color:var(--accent);background:rgba(123,74,45,.1);color:var(--text)}
 
   /* BUTTONS */
-  .btn-primary{width:100%;padding:15px;background:#7B4A2D;border:none;border-radius:10px;color:#f0e8e0;font-family:'Jost',sans-serif;font-weight:400;font-size:14px;letter-spacing:.12em;cursor:pointer;transition:background .2s;margin-top:1.5rem}
+  .btn-primary{width:100%;padding:15px;background:var(--accent);border:none;border-radius:10px;color:#fff;font-family:'Jost',sans-serif;font-weight:400;font-size:14px;letter-spacing:.12em;cursor:pointer;transition:background .2s;margin-top:1.5rem}
   .btn-primary:hover{background:#9a5c38}
   .btn-primary:disabled{opacity:.3;pointer-events:none}
-  .btn-secondary{width:100%;padding:12px;background:none;border:1px solid #3a2018;border-radius:10px;color:#9a7060;font-family:'Jost',sans-serif;font-size:13px;cursor:pointer;margin-top:.75rem;transition:all .2s}
-  .btn-secondary:hover{border-color:#c47a50;color:#c47a50}
-
-  /* LEAD */
-  .lead-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-style:italic;color:#f0e8e0;margin-bottom:.5rem;line-height:1.4}
-  .lead-sub{font-size:13px;color:#9a7060;line-height:1.7;margin-bottom:1.5rem}
-  .field-group{margin-bottom:1rem}
-  .field-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#c47a50;margin-bottom:.4rem;display:block;opacity:.8}
-  .fi{width:100%;padding:13px 15px;background:rgba(255,255,255,.04);border:1px solid #3a2018;border-radius:10px;font-family:'Jost',sans-serif;font-size:14px;font-weight:300;color:#f0e8e0;outline:none;transition:border .2s}
-  .fi:focus{border-color:#c47a50}
-  .fi::placeholder{color:#4a3020}
+  .btn-secondary{width:100%;padding:12px;background:none;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-family:'Jost',sans-serif;font-size:13px;cursor:pointer;margin-top:.75rem;transition:all .2s}
+  .btn-secondary:hover{border-color:var(--accent-soft);color:var(--accent)}
 
   /* RESULT */
   .result-screen{text-align:center}
-  .res-tag{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#c47a50;margin-bottom:.5rem;opacity:.8}
-  .res-grape{font-family:'Cormorant Garamond',serif;font-size:38px;color:#f0e8e0;margin-bottom:.5rem;font-style:italic;line-height:1.2}
-  .res-poem{font-family:'Cormorant Garamond',serif;font-size:17px;color:#c8b8a8;line-height:1.8;margin-bottom:1.5rem;font-style:italic;text-align:left}
-  .res-details{background:rgba(255,255,255,.03);border:1px solid #3a2018;border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;text-align:left}
+  .res-tag{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:.5rem}
+  .res-grape{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--text);margin-bottom:.5rem;font-style:italic;line-height:1.2}
+  .res-sub{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--muted);font-style:italic;margin-bottom:1rem}
+  .res-poem{font-family:'Cormorant Garamond',serif;font-size:17px;color:#5a4030;line-height:1.8;margin:1rem 0 1.5rem;font-style:italic;text-align:left}
+  .res-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;text-align:left}
   .detail-row{display:flex;gap:.75rem;margin-bottom:.75rem;align-items:flex-start}
   .detail-row:last-child{margin-bottom:0}
   .detail-icon{font-size:16px;flex-shrink:0;margin-top:1px}
-  .detail-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#c47a50;opacity:.7;margin-bottom:.2rem}
-  .detail-text{font-size:13px;color:#c8b8a8;line-height:1.5}
-  .ig-row{display:flex;gap:10px;margin:1rem 0}
-  .ig-btn{flex:1;padding:12px 8px;background:rgba(255,255,255,.03);border:1px solid #3a2018;border-radius:10px;font-family:'Jost',sans-serif;font-size:12px;color:#9a7060;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
-  .ig-btn:hover{border-color:#c47a50;color:#c47a50}
+  .detail-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:.2rem}
+  .detail-text{font-size:13px;color:#5a4030;line-height:1.5}
+  /* LEAD */
+  .lead-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-style:italic;color:var(--text);margin-bottom:.5rem;line-height:1.4}
+  .lead-sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+  .field-group{margin-bottom:1rem}
+  .field-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:.4rem;display:block}
+  .field-hint{font-size:11px;color:var(--muted);margin-top:.35rem}
+  .fi{width:100%;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:10px;font-family:'Jost',sans-serif;font-size:14px;font-weight:300;color:var(--text);outline:none;transition:border .2s}
+  .fi:focus{border-color:var(--accent-soft)}
+  .fi::placeholder{color:#c4aea2}
+  .fi.err{border-color:#b5483a}
+  .lead-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:1rem;text-align:center}
+
+  /* RECEITA */
+  .btn-recipe{width:100%;padding:13px;background:none;border:1px solid var(--accent);border-radius:10px;color:var(--accent);font-family:'Jost',sans-serif;font-weight:400;font-size:13px;letter-spacing:.12em;cursor:pointer;margin-bottom:1.25rem;transition:all .2s}
+  .btn-recipe:hover{background:var(--accent);color:#fff}
+  .recipe{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;text-align:left}
+  .recipe.open{display:block}
+  .recipe-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--text);margin-bottom:.15rem;line-height:1.3}
+  .recipe-serve{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:1rem}
+  .recipe h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-soft);font-weight:400;margin:1rem 0 .5rem}
+  .recipe h4.sub{margin:.75rem 0 .25rem;color:var(--muted)}
+  .recipe ul{list-style:none;font-size:13px;color:#5a4030;line-height:1.6}
+  .recipe ul li{padding-left:14px;position:relative;margin-bottom:.2rem}
+  .recipe ul li::before{content:'';position:absolute;left:0;top:.65em;width:5px;height:1px;background:var(--accent-soft)}
+  .recipe ol{font-size:13px;color:#5a4030;line-height:1.65;padding-left:1.2rem}
+  .recipe ol li{margin-bottom:.5rem}
+  .ig-btn{padding:12px 8px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-family:'Jost',sans-serif;font-size:12px;color:var(--muted);cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;margin-bottom:.75rem}
+  .ig-btn:hover{border-color:var(--accent-soft);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -86,11 +112,18 @@
 
   <!-- INTRO -->
   <div id="intro" class="screen intro-screen active">
-    <span class="big-icon">🍷</span>
+    <span class="big-icon">🍇</span>
     <div class="divider"></div>
-    <p class="intro-title">Qual vinho combina com o seu momento?</p>
-    <p class="intro-sub">5 perguntas para encontrar a uva perfeita para a sua ocasião.</p>
-    <button class="btn-primary" onclick="startQuiz()">Descobrir →</button>
+    <p class="intro-title">Vamos harmonizar?</p>
+    <p class="intro-sub">Escolha por onde quer começar.</p>
+    <button class="mode-btn" onclick="startQuiz('vinho')">
+      <span class="mode-title">Tenho um momento, qual vinho?</span>
+      <span class="mode-desc">Conte sobre a ocasião e a mesa. Nós sugerimos a uva ideal.</span>
+    </button>
+    <button class="mode-btn" onclick="startQuiz('comida')">
+      <span class="mode-title">Tenho um vinho, o que servir?</span>
+      <span class="mode-desc">Escolha o vinho que está na sua adega. Nós sugerimos o prato.</span>
+    </button>
   </div>
 
   <!-- QUIZ -->
@@ -102,119 +135,490 @@
     <button class="btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Continuar</button>
   </div>
 
-  <!-- LEAD -->
+  <!-- LEAD (só aparece na primeira vez neste aparelho) -->
   <div id="lead" class="screen">
     <div class="ql">Quase lá</div>
-    <div class="lead-title">Descubra seu vinho ideal ✨</div>
-    <div class="lead-sub">Preencha para receber sua sugestão e ficar por dentro do Clube da Taça.</div>
+    <div class="lead-title">Descubra a sua harmonização</div>
+    <div class="lead-sub">Preencha uma única vez para receber a sua sugestão e ficar por dentro do Clube da Taça.</div>
     <div class="field-group">
-      <label class="field-label">Nome</label>
-      <input class="fi" id="f-nome" type="text" placeholder="Seu nome"/>
+      <label class="field-label" for="f-nome">Nome</label>
+      <input class="fi" id="f-nome" type="text" placeholder="Seu nome" autocomplete="given-name"/>
     </div>
     <div class="field-group">
-      <label class="field-label">WhatsApp</label>
-      <input class="fi" id="f-whats" type="tel" placeholder="(00) 00000-0000"/>
+      <label class="field-label" for="f-whats">WhatsApp</label>
+      <input class="fi" id="f-whats" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="numeric"/>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="f-aniv">Aniversário (opcional)</label>
+      <input class="fi" id="f-aniv" type="text" placeholder="dd/mm" inputmode="numeric" maxlength="5"/>
+      <div class="field-hint">Só dia e mês. Para te mandar um brinde no seu dia.</div>
     </div>
     <button class="btn-primary" onclick="submitLead()" style="margin-top:.5rem">Ver minha harmonização →</button>
+    <div class="lead-note">Usamos seus dados apenas para falar com você sobre a Bendita Taça.</div>
   </div>
-
 
   <!-- RESULT -->
   <div id="result" class="screen result-screen">
     <span class="big-icon" id="res-icon"></span>
     <div class="divider"></div>
-    <div class="res-tag">Sua harmonização</div>
+    <div class="res-tag" id="res-tag">Sua harmonização</div>
     <div class="res-grape" id="res-grape"></div>
+    <div class="res-sub" id="res-sub"></div>
     <div class="res-poem" id="res-poem"></div>
     <div class="res-details" id="res-details"></div>
+    <button class="btn-recipe" id="recipe-btn" onclick="toggleRecipe()" style="display:none">Ver receita</button>
+    <div class="recipe" id="recipe"></div>
     <button class="btn-primary" onclick="downloadCard()" style="margin-bottom:.75rem">Baixar meu card →</button>
-    <a class="ig-btn" href="https://www.instagram.com/bendita_taca" target="_blank" style="display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:.75rem;text-decoration:none">📷 @bendita_taca</a>
+    <a class="ig-btn" href="https://www.instagram.com/bendita_taca" target="_blank" rel="noopener">@bendita_taca</a>
     <button class="btn-secondary" onclick="restart()">Refazer a harmonização</button>
   </div>
 </div>
 <canvas id="card-canvas" style="display:none"></canvas>
 
 <script>
-const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScA6XgI8HnU7BuqTSpo4zjDbXlgEClLrYhlnVC5VG0is86GsQ/formResponse";
-const FIELDS={nome:"entry.517896848",whats:"entry.149801491",resultado:"entry.1747273301"};
+/* ============================================================
+   PERGUNTAS
+   ============================================================ */
+const OCASIAO = {
+  label:"Qual é a ocasião?",
+  categories:[
+    {label:"🕯️ Momentos íntimos",options:["Fim de dia só minha","Leitura + silêncio","Noite sem compromisso"]},
+    {label:"👯 Com amigas",options:["Noite de conversa e risada","Reencontro de amigas","Série/filme em grupo"]},
+    {label:"❤️ A dois",options:["Jantar romântico em casa","Aniversário do casal","Noite de reconquista"]},
+    {label:"🎉 Celebrações",options:["Aniversário","Conquista profissional","Formatura"]},
+    {label:"🍽️ À mesa",options:["Almoço de domingo em família","Churrasco / happy hour","Piquenique ao ar livre"]},
+    {label:"💼 Após o trabalho",options:["Semana pesada que finalmente acabou","Meta batida / promoção","Home office longo"]}
+  ]
+};
 
-const questions=[
-  {
-    label:"Pergunta 1 de 5",
-    text:"Qual é a ocasião?",
-    categories:[
-      {label:"🌙 Momentos íntimos",options:["Fim de dia só minha","Leitura + silêncio","Noite sem compromisso"]},
-      {label:"👯 Com amigas",options:["Noite de conversa e risada","Reencontro de amigas","Série/filme em grupo"]},
-      {label:"❤️ A dois",options:["Jantar romântico em casa","Aniversário do casal","Noite de reconquista"]},
-      {label:"🎉 Celebrações",options:["Aniversário","Conquista profissional","Formatura"]},
-      {label:"🍽️ À mesa",options:["Almoço de domingo em família","Churrasco / happy hour","Piquenique ao ar livre"]},
-      {label:"💼 Após o trabalho",options:["Semana pesada que finalmente acabou","Meta batida / promoção","Home office longo"]}
-    ]
-  },
-  {
-    label:"Pergunta 2 de 5",
-    text:"O que vai estar na mesa?",
-    options:["🥩 Carnes vermelhas","🍗 Aves e suínos","🍝 Massas e risotos","🦞 Frutos do mar","🧀 Queijos e frios","🥨 Petiscos variados","🍰 Sobremesas","🥗 Vegetariano"]
-  },
-  {
-    label:"Pergunta 3 de 5",
-    text:"Como você prefere seu vinho?",
-    options:["🌸 Leve e suave","🍂 Encorpado e seco","🍯 Doce e frutado","✨ Espumante","🎲 Surpreenda-me!"]
-  },
-  {
-    label:"Pergunta 4 de 5",
-    text:"Qual é a estação do momento?",
-    options:["🌸 Primavera","☀️ Verão","🍂 Outono","❄️ Inverno"]
-  },
-  {
-    label:"Pergunta 5 de 5",
-    text:"Como é o ambiente?",
-    options:["🛋️ Em casa relaxando","🕯️ Mesa posta e caprichada","🌿 Ao ar livre","🥂 Bar ou restaurante"]
-  }
-];
+const FLOWS = {
+  // Tenho um momento -> qual vinho
+  vinho:[
+    OCASIAO,
+    {
+      text:"O que vai estar na mesa?",
+      options:["🥩 Carnes vermelhas","🍗 Aves e suínos","🍝 Massas e risotos","🦞 Frutos do mar","🧀 Queijos e frios","🥨 Petiscos variados","🍰 Sobremesas","🥗 Vegetariano"]
+    },
+    {
+      text:"Como você prefere seu vinho?",
+      options:["🌸 Leve e suave","🍷 Encorpado e seco","🍯 Doce e frutado","✨ Espumante","🎲 Surpreenda-me!"]
+    },
+    {
+      text:"Qual é a estação do momento?",
+      options:["🌸 Primavera","☀️ Verão","🍂 Outono","❄️ Inverno"]
+    },
+    {
+      text:"Como é o ambiente?",
+      options:["🛋️ Em casa relaxando","🍽️ Mesa posta e caprichada","🌿 Ao ar livre","🥂 Bar ou restaurante"]
+    }
+  ],
+  // Tenho um vinho -> o que servir
+  comida:[
+    {
+      text:"Qual vinho você tem?",
+      categories:[
+        {label:"🍷 Tintos",options:["Cabernet Sauvignon","Malbec","Syrah","Merlot","Pinot Noir","Sangiovese","Barbera","Grenache"]},
+        {label:"🥂 Brancos",options:["Chardonnay","Sauvignon Blanc","Riesling","Vinho Verde"]},
+        {label:"🌸 Rosé",options:["Rosé"]},
+        {label:"✨ Espumantes",options:["Espumante Brut","Prosecco","Cava Brut","Espumante Demi-Sec"]},
+        {label:"🍯 Doces e fortificados",options:["Moscato","Moscatel","Porto"]}
+      ]
+    },
+    {
+      text:"O que você quer servir?",
+      options:["🍽️ Um prato principal","🧀 Petiscos e entradas","🍰 Sobremesa","🥗 Algo leve ou vegetariano"]
+    },
+    OCASIAO
+  ]
+};
 
-// Tabela de harmonização
+/* ============================================================
+   ÍCONES POR UVA / VINHO
+   ============================================================ */
+const ICON = {
+  "Cabernet Sauvignon":"🍷","Malbec":"🍇","Syrah":"🌶️","Merlot":"🍒","Pinot Noir":"🌹","Sangiovese":"🍅","Barbera":"🍝","Grenache":"🌱",
+  "Chardonnay":"🥂","Sauvignon Blanc":"🌊","Riesling":"🌼","Vinho Verde":"🌿",
+  "Rosé":"🌸",
+  "Espumante Brut":"✨","Prosecco":"🥂","Cava Brut":"🥗","Espumante Demi-Sec":"🎂",
+  "Moscato":"🍑","Moscatel":"🍯","Porto":"🧀"
+};
+
+/* ============================================================
+   MODO 1: MOMENTO -> VINHO
+   ============================================================ */
 const harmonizacoes = {
-  // Por comida + preferência
-  "Carnes vermelhas|Encorpado e seco":   {uva:"Cabernet Sauvignon",icon:"🍷",poem:"Robusto, estruturado, cheio de camadas. O Cabernet Sauvignon é o par natural de carnes intensas — ele abraça o prato com taninos firmes e um final longo que convida à segunda taça.",dicas:["Temperatura ideal: 16–18°C","Deixe respirar por 20 minutos","Combina com chimichurri e alecrim"]},
-  "Carnes vermelhas|Leve e suave":        {uva:"Malbec",icon:"🍇",poem:"Aveludado e generoso, o Malbec traz a intensidade das carnes com uma suavidade que surpreende. Frutos escuros e um toque de violeta — sofisticado sem esforço.",dicas:["Temperatura ideal: 16–17°C","Harmoniza com carnes ao molho","Experimente com um toque de ameixa"]},
-  "Carnes vermelhas|Surpreenda-me!":      {uva:"Syrah",icon:"🌶️",poem:"Selvagem e perfumado, o Syrah é para quem não tem medo de intensidade. Pimenta, frutas escuras e uma elegância rústica que combina com carnes na brasa.",dicas:["Temperatura ideal: 16–18°C","Ideal com carnes defumadas","Aromas de especiarias e frutas negras"]},
-  "Aves e suínos|Leve e suave":           {uva:"Pinot Noir",icon:"🌹",poem:"Delicado como seda, o Pinot Noir é o companheiro perfeito de aves e carnes mais leves. Cereja fresca, terra úmida e uma elegância que não grita — sussurra.",dicas:["Temperatura ideal: 14–16°C","Deixe respirar por 15 minutos","Evite pratos muito condimentados"]},
-  "Aves e suínos|Encorpado e seco":       {uva:"Chardonnay",icon:"🌟",poem:"Encorpado e mineral, o Chardonnay envelhecido em carvalho traz cremosidade que eleva aves e suínos a outro nível. Manteiga, baunilha e frescor no mesmo copo.",dicas:["Temperatura ideal: 10–12°C","Harmoniza com molhos cremosos","Experimente com frango assado com ervas"]},
-  "Aves e suínos|Doce e frutado":         {uva:"Riesling",icon:"🍑",poem:"Flores brancas, pêssego e uma acidez que limpa o palato — o Riesling é pura leveza com personalidade. Perfeito para aves com toque agridoce.",dicas:["Temperatura ideal: 8–10°C","Combina com molhos de frutas","Experimente com pato ao laranja"]},
-  "Massas e risotos|Leve e suave":        {uva:"Sangiovese",icon:"🍅",poem:"Tomate, ervas e terra toscana — o Sangiovese foi feito para a mesa italiana. Leve o suficiente para não competir com o prato, profundo o suficiente para surpreender.",dicas:["Temperatura ideal: 15–17°C","Perfeito com molho pomodoro","Harmoniza com parmesão curado"]},
-  "Massas e risotos|Encorpado e seco":    {uva:"Barbera",icon:"🫐",poem:"Acidez vibrante e fruta generosa — a Barbera abraça massas com molhos ricos e risotos cremosos com uma naturalidade que parece mágica.",dicas:["Temperatura ideal: 15–16°C","Ideal com risoto de funghi","Combina com massas ao ragú"]},
-  "Frutos do mar|Leve e suave":           {uva:"Sauvignon Blanc",icon:"🌊",poem:"Cítrico, herbáceo e com uma mineralidade que lembra a brisa do mar — o Sauvignon Blanc é o par mais natural para frutos do mar. Fresco como uma onda.",dicas:["Temperatura ideal: 8–10°C","Não deixe esquentar demais","Combina com limão e ervas frescas"]},
-  "Frutos do mar|Espumante":              {uva:"Espumante Brut",icon:"✨",poem:"Bolhas finas, acidez precisa e aquela leveza que eleva qualquer fruto do mar à categoria de celebração. O espumante Brut é o eterno par do mar.",dicas:["Temperatura ideal: 6–8°C","Sirva sempre bem gelado","Taça flauta preserva as bolhas"]},
-  "Frutos do mar|Doce e frutado":         {uva:"Moscato",icon:"🍊",poem:"Delicado e aromático, o Moscato levemente adocicado cria um contraste encantador com frutos do mar. Uma surpresa que agrada ao primeiro gole.",dicas:["Temperatura ideal: 6–8°C","Ideal com camarão agridoce","Perfeito para quem prefere mais suavidade"]},
-  "Queijos e frios|Doce e frutado":       {uva:"Porto",icon:"🧀",poem:"A combinação mais clássica do mundo do vinho — o Porto encontra nos queijos curados seu par perfeito. Doce, complexo e inesquecível no final de uma boa noite.",dicas:["Temperatura ideal: 14–16°C","Ideal com queijos azuis","Experimente com nozes e mel"]},
-  "Queijos e frios|Leve e suave":         {uva:"Rosé",icon:"🌸",poem:"Versátil como poucos, o Rosé percorre a tábua de frios com leveza e charme. Frutas vermelhas frescas e uma acidez que convida à próxima fatia.",dicas:["Temperatura ideal: 8–10°C","Harmoniza com presuntos curados","Perfeito para tardes de petisco"]},
-  "Queijos e frios|Encorpado e seco":     {uva:"Merlot",icon:"🍒",poem:"Suave e redondo, o Merlot envolve queijos com sua textura aveludada e fruta madura. Sem arestas, sem conflitos — pura harmonia na taça.",dicas:["Temperatura ideal: 15–17°C","Combina com queijo brie e camembert","Deixe respirar antes de servir"]},
-  "Petiscos variados|Espumante":          {uva:"Prosecco",icon:"🥂",poem:"Leve, borbulhante e festivo — o Prosecco foi feito para petiscos e conversas que não terminam. Uma taça puxa a outra com uma facilidade perigosa.",dicas:["Temperatura ideal: 6–8°C","Perfeito para happy hours","Combina com tudo e com todo mundo"]},
-  "Petiscos variados|Leve e suave":       {uva:"Vinho Verde",icon:"🌿",poem:"Fresco, leve e com uma borbulha natural quase imperceptível — o Vinho Verde é a pedida certa para petiscos despretensiosos e conversas que fluem.",dicas:["Temperatura ideal: 8–10°C","Sirva bem gelado","Perfeito para dias quentes"]},
-  "Sobremesas|Doce e frutado":            {uva:"Moscatel",icon:"🍯",poem:"Aromático e dourado, o Moscatel transforma qualquer sobremesa em ritual. Flores de laranjeira, mel e uma doçura que não enjoa — apenas encanta.",dicas:["Temperatura ideal: 6–8°C","Ideal com bolos de frutas e mel","Evite sobremesas muito doces"]},
-  "Sobremesas|Espumante":                 {uva:"Espumante Demi-Sec",icon:"🎂",poem:"Bolhas festivas e um toque adocicado que abraça bolos, tortas e chocolates com elegância. O espumante Demi-Sec é a sobremesa dentro da taça.",dicas:["Temperatura ideal: 6–8°C","Perfeito com bolo de aniversário","Harmoniza com frutas vermelhas"]},
-  "Vegetariano|Leve e suave":             {uva:"Grenache",icon:"🌱",poem:"Frutado, herbal e com uma leveza que respeita os sabores vegetais — o Grenache é o tinto que mais ama legumes. Floral, suave e surpreendentemente versátil.",dicas:["Temperatura ideal: 14–16°C","Combina com legumes grelhados","Perfeito com pimentões e berinjela"]},
-  "Vegetariano|Espumante":                {uva:"Cava Brut",icon:"🫧",poem:"Mineralidade e frescor que elevam qualquer prato vegetariano. O Cava Brut traz complexidade sem peso — a escolha ideal para quem valoriza leveza e sofisticação.",dicas:["Temperatura ideal: 7–9°C","Harmoniza com saladas elaboradas","Combina com queijos frescos e ervas"]},
+  "Carnes vermelhas|Encorpado e seco":{uva:"Cabernet Sauvignon",poem:"Robusto, estruturado, cheio de camadas. O Cabernet Sauvignon é o par natural de carnes intensas — ele abraça o prato com taninos firmes e um final longo que convida à segunda taça.",dicas:["Temperatura ideal: 16–18°C","Deixe respirar por 20 minutos","Combina com chimichurri e alecrim"]},
+  "Carnes vermelhas|Leve e suave":{uva:"Malbec",poem:"Aveludado e generoso, o Malbec traz a intensidade das carnes com uma suavidade que surpreende. Frutos escuros e um toque de violeta — sofisticado sem esforço.",dicas:["Temperatura ideal: 16–17°C","Harmoniza com carnes ao molho","Experimente com um toque de ameixa"]},
+  "Carnes vermelhas|Surpreenda-me!":{uva:"Syrah",poem:"Selvagem e perfumado, o Syrah é para quem não tem medo de intensidade. Pimenta, frutas escuras e uma elegância rústica que combina com carnes na brasa.",dicas:["Temperatura ideal: 16–18°C","Ideal com carnes defumadas","Aromas de especiarias e frutas negras"]},
+  "Aves e suínos|Leve e suave":{uva:"Pinot Noir",poem:"Delicado como seda, o Pinot Noir é o companheiro perfeito de aves e carnes mais leves. Cereja fresca, terra úmida e uma elegância que não grita — sussurra.",dicas:["Temperatura ideal: 14–16°C","Deixe respirar por 15 minutos","Evite pratos muito condimentados"]},
+  "Aves e suínos|Encorpado e seco":{uva:"Chardonnay",poem:"Encorpado e mineral, o Chardonnay envelhecido em carvalho traz cremosidade que eleva aves e suínos a outro nível. Manteiga, baunilha e frescor no mesmo copo.",dicas:["Temperatura ideal: 10–12°C","Harmoniza com molhos cremosos","Experimente com frango assado com ervas"]},
+  "Aves e suínos|Doce e frutado":{uva:"Riesling",poem:"Flores brancas, pêssego e uma acidez que limpa o palato — o Riesling é pura leveza com personalidade. Perfeito para aves com toque agridoce.",dicas:["Temperatura ideal: 8–10°C","Combina com molhos de frutas","Experimente com pato ao laranja"]},
+  "Massas e risotos|Leve e suave":{uva:"Sangiovese",poem:"Tomate, ervas e terra toscana — o Sangiovese foi feito para a mesa italiana. Leve o suficiente para não competir com o prato, profundo o suficiente para surpreender.",dicas:["Temperatura ideal: 15–17°C","Perfeito com molho pomodoro","Harmoniza com parmesão curado"]},
+  "Massas e risotos|Encorpado e seco":{uva:"Barbera",poem:"Acidez vibrante e fruta generosa — a Barbera abraça massas com molhos ricos e risotos cremosos com uma naturalidade que parece mágica.",dicas:["Temperatura ideal: 15–16°C","Ideal com risoto de funghi","Combina com massas ao ragú"]},
+  "Frutos do mar|Leve e suave":{uva:"Sauvignon Blanc",poem:"Cítrico, herbáceo e com uma mineralidade que lembra a brisa do mar — o Sauvignon Blanc é o par mais natural para frutos do mar. Fresco como uma onda.",dicas:["Temperatura ideal: 8–10°C","Não deixe esquentar demais","Combina com limão e ervas frescas"]},
+  "Frutos do mar|Espumante":{uva:"Espumante Brut",poem:"Bolhas finas, acidez precisa e aquela leveza que eleva qualquer fruto do mar à categoria de celebração. O espumante Brut é o eterno par do mar.",dicas:["Temperatura ideal: 6–8°C","Sirva sempre bem gelado","Taça flauta preserva as bolhas"]},
+  "Frutos do mar|Doce e frutado":{uva:"Moscato",poem:"Delicado e aromático, o Moscato levemente adocicado cria um contraste encantador com frutos do mar. Uma surpresa que agrada ao primeiro gole.",dicas:["Temperatura ideal: 6–8°C","Ideal com camarão agridoce","Perfeito para quem prefere mais suavidade"]},
+  "Queijos e frios|Doce e frutado":{uva:"Porto",poem:"A combinação mais clássica do mundo do vinho — o Porto encontra nos queijos curados seu par perfeito. Doce, complexo e inesquecível no final de uma boa noite.",dicas:["Temperatura ideal: 14–16°C","Ideal com queijos azuis","Experimente com nozes e mel"]},
+  "Queijos e frios|Leve e suave":{uva:"Rosé",poem:"Versátil como poucos, o Rosé percorre a tábua de frios com leveza e charme. Frutas vermelhas frescas e uma acidez que convida à próxima fatia.",dicas:["Temperatura ideal: 8–10°C","Harmoniza com presuntos curados","Perfeito para tardes de petisco"]},
+  "Queijos e frios|Encorpado e seco":{uva:"Merlot",poem:"Suave e redondo, o Merlot envolve queijos com sua textura aveludada e fruta madura. Sem arestas, sem conflitos — pura harmonia na taça.",dicas:["Temperatura ideal: 15–17°C","Combina com queijo brie e camembert","Deixe respirar antes de servir"]},
+  "Petiscos variados|Espumante":{uva:"Prosecco",poem:"Leve, borbulhante e festivo — o Prosecco foi feito para petiscos e conversas que não terminam. Uma taça puxa a outra com uma facilidade perigosa.",dicas:["Temperatura ideal: 6–8°C","Perfeito para happy hours","Combina com tudo e com todo mundo"]},
+  "Petiscos variados|Leve e suave":{uva:"Vinho Verde",poem:"Fresco, leve e com uma borbulha natural quase imperceptível — o Vinho Verde é a pedida certa para petiscos despretensiosos e conversas que fluem.",dicas:["Temperatura ideal: 8–10°C","Sirva bem gelado","Perfeito para dias quentes"]},
+  "Sobremesas|Doce e frutado":{uva:"Moscatel",poem:"Aromático e dourado, o Moscatel transforma qualquer sobremesa em ritual. Flores de laranjeira, mel e uma doçura que não enjoa — apenas encanta.",dicas:["Temperatura ideal: 6–8°C","Ideal com bolos de frutas e mel","Evite sobremesas muito doces"]},
+  "Sobremesas|Espumante":{uva:"Espumante Demi-Sec",poem:"Bolhas festivas e um toque adocicado que abraça bolos, tortas e chocolates com elegância. O espumante Demi-Sec é a sobremesa dentro da taça.",dicas:["Temperatura ideal: 6–8°C","Perfeito com bolo de aniversário","Harmoniza com frutas vermelhas"]},
+  "Vegetariano|Leve e suave":{uva:"Grenache",poem:"Frutado, herbal e com uma leveza que respeita os sabores vegetais — o Grenache é o tinto que mais ama legumes. Floral, suave e surpreendentemente versátil.",dicas:["Temperatura ideal: 14–16°C","Combina com legumes grelhados","Perfeito com pimentões e berinjela"]},
+  "Vegetariano|Espumante":{uva:"Cava Brut",poem:"Mineralidade e frescor que elevam qualquer prato vegetariano. O Cava Brut traz complexidade sem peso — a escolha ideal para quem valoriza leveza e sofisticação.",dicas:["Temperatura ideal: 7–9°C","Harmoniza com saladas elaboradas","Combina com queijos frescos e ervas"]}
 };
 
-// Fallbacks por preferência
+// Quando a combinação exata não existe, usa a preferência de estilo
 const fallbacks = {
-  "Leve e suave":    {uva:"Pinot Noir",icon:"🌹",poem:"Elegante e delicado, o Pinot Noir se adapta a qualquer momento com graça. Cereja, terra úmida e uma suavidade que conquista quem ainda está descobrindo o mundo do vinho.",dicas:["Temperatura ideal: 14–16°C","Versátil para diversas ocasiões","Um clássico que nunca decepciona"]},
-  "Encorpado e seco":{uva:"Cabernet Sauvignon",icon:"🍷",poem:"Estruturado e memorável, o Cabernet Sauvignon é o rei dos tintos encorpados. Uma escolha que nunca decepciona — apenas impressiona.",dicas:["Temperatura ideal: 16–18°C","Deixe respirar antes de servir","Um clássico para momentos especiais"]},
-  "Doce e frutado":  {uva:"Moscatel",icon:"🍯",poem:"Aromático e envolvente, o Moscatel é pura alegria na taça. Flores, frutas e uma doçura equilibrada que agrada do primeiro ao último gole.",dicas:["Temperatura ideal: 6–8°C","Sirva bem gelado","Perfeito para finalizar a noite"]},
-  "Espumante":       {uva:"Espumante Brut",icon:"✨",poem:"Bolhas que celebram qualquer momento — o espumante Brut é a resposta certa para toda ocasião. Fresco, elegante e inesquecível.",dicas:["Temperatura ideal: 6–8°C","Sirva sempre gelado","Toda ocasião merece um brinde"]},
-  "Surpreenda-me!":  {uva:"Syrah",icon:"🌶️",poem:"Ousado e perfumado, o Syrah é para quem não tem medo de se surpreender. Especiarias, frutas escuras e uma personalidade marcante que fica na memória.",dicas:["Temperatura ideal: 16–18°C","Ideal para aventureiros do vinho","Um vinho que conta histórias"]},
+  "Leve e suave":{uva:"Pinot Noir",poem:"Elegante e delicado, o Pinot Noir se adapta a qualquer momento com graça. Cereja, terra úmida e uma suavidade que conquista quem ainda está descobrindo o mundo do vinho.",dicas:["Temperatura ideal: 14–16°C","Versátil para diversas ocasiões","Um clássico que nunca decepciona"]},
+  "Encorpado e seco":{uva:"Cabernet Sauvignon",poem:"Estruturado e memorável, o Cabernet Sauvignon é o rei dos tintos encorpados. Uma escolha que nunca decepciona — apenas impressiona.",dicas:["Temperatura ideal: 16–18°C","Deixe respirar antes de servir","Um clássico para momentos especiais"]},
+  "Doce e frutado":{uva:"Moscatel",poem:"Aromático e envolvente, o Moscatel é pura alegria na taça. Flores, frutas e uma doçura equilibrada que agrada do primeiro ao último gole.",dicas:["Temperatura ideal: 6–8°C","Sirva bem gelado","Perfeito para finalizar a noite"]},
+  "Espumante":{uva:"Espumante Brut",poem:"Bolhas que celebram qualquer momento — o espumante Brut é a resposta certa para toda ocasião. Fresco, elegante e inesquecível.",dicas:["Temperatura ideal: 6–8°C","Sirva sempre gelado","Toda ocasião merece um brinde"]},
+  "Surpreenda-me!":{uva:"Syrah",poem:"Ousado e perfumado, o Syrah é para quem não tem medo de se surpreender. Especiarias, frutas escuras e uma personalidade marcante que fica na memória.",dicas:["Temperatura ideal: 16–18°C","Ideal para aventureiros do vinho","Um vinho que conta histórias"]}
 };
 
+/* ============================================================
+   MODO 2: VINHO -> COMIDA
+   Para cada vinho: temperatura, dica de serviço e 4 sugestões
+   (principal, petisco, sobremesa, leve) no formato [prato, texto]
+   ============================================================ */
+const TIPOS = {
+  principal:"Prato principal",
+  petisco:"Petiscos e entradas",
+  sobremesa:"Sobremesa",
+  leve:"Algo leve ou vegetariano"
+};
+
+const DICA_SERVICO = {
+  tinto:"Deixe o vinho respirar por 15 a 20 minutos",
+  branco:"Sirva bem gelado e não deixe esquentar na mesa",
+  rose:"Sirva bem gelado, de preferência em balde com gelo",
+  espumante:"Taça flauta preserva as bolhas",
+  doce:"Sirva em porções pequenas, para saborear devagar"
+};
+
+const vinhos = {
+  "Cabernet Sauvignon":{cat:"tinto",temp:"16–18°C",perfil:"Estruturado, de taninos firmes e final longo.",
+    principal:["Costela assada ou bife ancho na brasa","Gordura e proteína pedem taninos firmes. O Cabernet limpa o paladar a cada garfada e ainda realça a carne."],
+    petisco:["Queijos curados e charcutaria","Parmesão, gouda envelhecido e salame fazem o vinho parecer mais macio e mais redondo."],
+    sobremesa:["Chocolate amargo 70%","Cacau intenso e taninos firmes se encontram sem competir. Poucos quadradinhos bastam."],
+    leve:["Cogumelos salteados com alecrim","A terra dos cogumelos conversa com a profundidade do Cabernet."]},
+  "Malbec":{cat:"tinto",temp:"16–17°C",perfil:"Aveludado, de frutos escuros e toque de violeta.",
+    principal:["Entrecôte com chimichurri","A suculência da carne e o frescor das ervas abraçam o Malbec com naturalidade."],
+    petisco:["Empanadas de carne","Massa crocante e recheio temperado, uma dupla argentina que combina com tudo."],
+    sobremesa:["Brownie com frutas vermelhas","O fundo de frutas escuras do vinho se encontra com o chocolate e a acidez das frutas."],
+    leve:["Berinjela assada com molho de tomate defumado","Sabor defumado e profundo, na medida certa para um tinto macio."]},
+  "Syrah":{cat:"tinto",temp:"16–18°C",perfil:"Perfumado, de pimenta, frutas negras e elegância rústica.",
+    principal:["Costelinha barbecue ou carne defumada","Fumaça e especiarias encontram a pimenta do Syrah. Uma conversa sem medo de intensidade."],
+    petisco:["Linguiça artesanal na brasa","Gordura, sal e fumaça pedem um vinho com personalidade."],
+    sobremesa:["Chocolate meio amargo com pimenta rosa","O toque picante da sobremesa dança com as especiarias do vinho."],
+    leve:["Legumes grelhados com páprica defumada","Os aromas de especiarias do vinho valorizam cada legume tostado."]},
+  "Merlot":{cat:"tinto",temp:"15–17°C",perfil:"Suave, redondo, de fruta madura e textura aveludada.",
+    principal:["Medalhão ao molho de vinho","Carne macia e molho encorpado: um jantar sem arestas, como o próprio Merlot."],
+    petisco:["Brie e camembert com geleia de frutas vermelhas","Cremosidade e doçura suave abraçam a fruta madura do vinho."],
+    sobremesa:["Trufas de chocolate ao leite","Doçura macia para um vinho macio. Combinação que acalma."],
+    leve:["Risoto de cogumelos","Cremoso e terroso, acompanha o Merlot sem pesar."]},
+  "Pinot Noir":{cat:"tinto",temp:"14–16°C",perfil:"Delicado, de cereja fresca e terra úmida.",
+    principal:["Pato com laranja ou frango assado com ervas","Carnes mais leves e molhos delicados, sem tirar o protagonismo do vinho."],
+    petisco:["Tábua com presunto cru, brie e figos","Sabores sutis, que sussurram juntos."],
+    sobremesa:["Tarte de cereja ou frutas vermelhas","A cereja do vinho encontra a cereja do prato. Um espelho delicioso."],
+    leve:["Salada morna de beterraba com queijo de cabra","A terra da beterraba e o frescor do queijo ecoam o lado terroso do Pinot."]},
+  "Sangiovese":{cat:"tinto",temp:"15–17°C",perfil:"Toscano, de tomate, ervas e boa acidez.",
+    principal:["Lasanha à bolonhesa","A acidez do vinho corta a riqueza do molho. Mesa italiana de verdade."],
+    petisco:["Bruschetta de tomate e manjericão","Tomate com tomate: a acidez de um conversa com a do outro."],
+    sobremesa:["Cantucci com amêndoas","Biscoitos crocantes para molhar na taça, como se faz na Toscana."],
+    leve:["Massa pomodoro com parmesão","Simples, perfumada e honesta. O Sangiovese agradece."]},
+  "Barbera":{cat:"tinto",temp:"15–16°C",perfil:"Vibrante, de acidez viva e fruta generosa.",
+    principal:["Ragú de linguiça com pappardelle","Molho rico e untuoso pede a acidez vibrante da Barbera."],
+    petisco:["Salame e provolone","Sal, gordura e acidez em equilíbrio. Petisco de beira de mesa."],
+    sobremesa:["Chocolate meio amargo com cerejas","A fruta ácida do vinho combina com cacau e cereja."],
+    leve:["Risoto de funghi","Cremoso e profundo, equilibrado pela frescura do vinho."]},
+  "Grenache":{cat:"tinto",temp:"14–16°C",perfil:"Frutado, herbal e floral, de leveza surpreendente.",
+    principal:["Cordeiro com ervas ou frango com legumes assados","Carnes aromáticas e ervas mediterrâneas conversam com o lado herbal do vinho."],
+    petisco:["Azeitonas, queijo de cabra e presunto","Sabores mediterrâneos para uma tarde longa."],
+    sobremesa:["Frutas assadas com canela","Calor das especiarias e doçura natural, sem exagero."],
+    leve:["Legumes grelhados, pimentão e berinjela","O tinto que mais ama legumes. Floral, suave e versátil."]},
+
+  "Chardonnay":{cat:"branco",temp:"10–12°C",perfil:"Cremoso e mineral, de manteiga, baunilha e frescor.",
+    principal:["Frango ao molho cremoso ou salmão grelhado","A cremosidade do vinho acompanha molhos suaves e peixes de carne macia."],
+    petisco:["Queijo brie com castanhas","Manteiga com manteiga: uma combinação que derrete."],
+    sobremesa:["Torta de maçã ou crème brûlée","Baunilha e caramelo conversam com o carvalho do vinho."],
+    leve:["Risoto de aspargos ou de abóbora","Cremoso, delicado e com frescor suficiente para o vinho brilhar."]},
+  "Sauvignon Blanc":{cat:"branco",temp:"8–10°C",perfil:"Cítrico e herbáceo, com mineralidade de brisa marinha.",
+    principal:["Peixe branco grelhado com limão e ervas","Frescor com frescor. O prato e a taça parecem feitos um para o outro."],
+    petisco:["Ceviche","Acidez cítrica contra acidez cítrica. Vibrante e limpo."],
+    sobremesa:["Sorbet de limão ou frutas cítricas","Refrescante e leve, para fechar a refeição sem peso."],
+    leve:["Salada com queijo de cabra e ervas frescas","O lado herbáceo do vinho valoriza cada folha."]},
+  "Riesling":{cat:"branco",temp:"8–10°C",perfil:"Floral, de pêssego e acidez que limpa o palato.",
+    principal:["Pato com molho agridoce ou prato tailandês levemente picante","A doçura sutil do vinho acalma o picante e abraça o agridoce."],
+    petisco:["Queijo azul com mel","Salgado e doce em contraste: uma combinação de mestres."],
+    sobremesa:["Tarte de pêssego","Pêssego no prato, pêssego na taça. Delicado e perfumado."],
+    leve:["Salada de frutas, castanhas e folhas","Leveza, acidez e doçura natural em harmonia."]},
+  "Vinho Verde":{cat:"branco",temp:"8–10°C",perfil:"Fresco, leve e com borbulha natural quase imperceptível.",
+    principal:["Bacalhau ou frutos do mar grelhados","Uma dupla clássica de Portugal. Mar e frescor na mesma mesa."],
+    petisco:["Bolinhos de bacalhau","Crocantes por fora, macios por dentro, e a borbulha limpa o paladar."],
+    sobremesa:["Salada de frutas cítricas","Leve e fresca, no mesmo tom do vinho."],
+    leve:["Salada de folhas com vinagrete de limão","Simples, fresca e perfeita para dias quentes."]},
+
+  "Rosé":{cat:"rose",temp:"8–10°C",perfil:"Versátil, de frutas vermelhas frescas e acidez gentil.",
+    principal:["Salmão grelhado ou massa com camarão","O rosé abraça peixes mais gordurosos e molhos leves sem esforço."],
+    petisco:["Tábua de frios com presunto cru e melão","Salgado e doce, com um vinho que faz a ponte entre os dois."],
+    sobremesa:["Morangos com creme","Frutas vermelhas do prato e da taça. Leveza total."],
+    leve:["Salada caprese","Tomate, muçarela e manjericão pedem um vinho fresco e delicado."]},
+
+  "Espumante Brut":{cat:"espumante",temp:"6–8°C",perfil:"Fresco, de bolhas finas, acidez precisa e leveza.",
+    principal:["Camarão ao alho e óleo ou risoto de limão","A acidez e as bolhas limpam o paladar e elevam cada garfada."],
+    petisco:["Canapés, salgadinhos fritos e tempurá","As bolhas cortam a gordura da fritura. Uma combinação infalível."],
+    sobremesa:["Tortinha de limão ou frutas frescas","Acidez que equilibra a doçura sem pesar."],
+    leve:["Salada de folhas com queijo fresco","Leve e elegante, para brindar sem culpa."]},
+  "Prosecco":{cat:"espumante",temp:"6–8°C",perfil:"Leve, borbulhante e festivo.",
+    principal:["Pizza ou massa leve ao molho de tomate fresco","Alegre e despretensioso, como o próprio Prosecco."],
+    petisco:["Bruschetta e presunto cru com melão","Petiscos de mesa grande, para conversas que não terminam."],
+    sobremesa:["Panna cotta de frutas","Cremosa, leve e delicada, na medida das bolhas."],
+    leve:["Focaccia com ervas e tomate","Simples, perfumada e perfeita para uma taça atrás da outra."]},
+  "Cava Brut":{cat:"espumante",temp:"7–9°C",perfil:"Mineral e fresco, de complexidade sem peso.",
+    principal:["Paella ou frutos do mar","Sabores do Mediterrâneo pedem um espumante espanhol."],
+    petisco:["Tapas: jamón, manchego e croquetas","Um clássico da Espanha. Salgado, crocante e cheio de vida."],
+    sobremesa:["Tarte de frutas","Mineralidade e frescor para uma sobremesa elegante."],
+    leve:["Tortilha espanhola","Simples e reconfortante. O Cava limpa o paladar a cada garfada."]},
+  "Espumante Demi-Sec":{cat:"espumante",temp:"6–8°C",perfil:"Festivo, de bolhas e um toque adocicado.",
+    principal:["Frango agridoce ou prato asiático com toque adocicado","A doçura sutil do vinho acompanha sabores agridoces e levemente picantes."],
+    petisco:["Queijos cremosos com geleia","Um toque doce em ambos os lados. Combinação macia e festiva."],
+    sobremesa:["Bolo de aniversário, tortas e frutas vermelhas","A sobremesa dentro da taça. Perfeito para brindar."],
+    leve:["Salada com frutas e queijo","Doçura natural e frescor em uma mesa leve."]},
+
+  "Moscato":{cat:"doce",temp:"6–8°C",perfil:"Delicado, aromático e levemente adocicado.",
+    principal:["Camarão agridoce","Um contraste encantador, que agrada ao primeiro gole."],
+    petisco:["Queijo fresco com frutas","Cremoso, leve e fresco. Uma dupla gentil."],
+    sobremesa:["Pavê de frutas ou bolo de frutas","Doçura com doçura, em tom leve e aromático."],
+    leve:["Salada de frutas com folhas e nozes","Perfeito para quem prefere mais suavidade."]},
+  "Moscatel":{cat:"doce",temp:"6–8°C",perfil:"Aromático e dourado, de flor de laranjeira e mel.",
+    principal:["Pato ou prato agridoce suave","A doçura aromática do vinho acompanha carnes com molhos frutados."],
+    petisco:["Queijo azul com mel","Contraste de sal e doce, um clássico para o final da noite."],
+    sobremesa:["Bolo de frutas com mel ou pudim de leite","Transforma qualquer sobremesa em ritual."],
+    leve:["Salada com queijo de cabra e figos","Doce, salgado e fresco ao mesmo tempo."]},
+  "Porto":{cat:"doce",temp:"14–16°C",perfil:"Doce, complexo e inesquecível.",
+    principal:["Filé com redução de Porto","O molho e o vinho falam a mesma língua. Jantar de ocasião especial."],
+    petisco:["Queijo azul, nozes e mel","A combinação mais clássica do mundo do vinho."],
+    sobremesa:["Brownie, chocolate amargo ou torta de nozes","Intenso e longo, para fechar a noite com calma."],
+    leve:["Figos com queijo de cabra","Doçura natural e salgado suave. Simples e elegante."]}
+};
+
+/* ============================================================
+   RECEITAS (modo "tenho o vinho")
+   Formato: "Vinho|tipo":[título, rendimento, ingredientes (separados por ;), preparo (separado por |)]
+   Quando o prato sugerido tem "ou", a receita é da primeira opção.
+   ============================================================ */
+const receitas = {
+  "Cabernet Sauvignon|principal":["Bife ancho na brasa","Serve 4","1 kg de bife ancho em peças grossas (ou 1,5 kg de costela para assar);sal grosso;pimenta-do-reino moída na hora;3 dentes de alho amassados;2 ramos de alecrim;2 colheres (sopa) de azeite","Tire a carne da geladeira 30 minutos antes e tempere com sal grosso e pimenta.|Aqueça bem uma grelha ou frigideira de ferro e sele o bife por 3 a 4 minutos de cada lado para o ponto médio.|Na última virada, junte o alho, o alecrim e o azeite e regue a carne com a gordura da panela.|Deixe descansar 5 minutos antes de fatiar contra a fibra. Para a costela: asse coberta com papel-alumínio a 160°C por 3 a 4 horas, até soltar do osso."],
+  "Cabernet Sauvignon|petisco":["Tábua de queijos curados e charcutaria","Serve 4","200 g de parmesão ou gouda envelhecido;150 g de salame;100 g de presunto cru;um punhado de nozes;geleia de pimenta ou mel;pão ou torradas","Retire os queijos da geladeira 30 minutos antes de servir.|Corte o parmesão em lascas e o gouda em cubos; fatie o salame bem fino.|Monte a tábua alternando queijos e frios, com as nozes ao redor.|Sirva a geleia ou o mel em um potinho e o pão à parte."],
+  "Cabernet Sauvignon|sobremesa":["Chocolate amargo com amêndoas e flor de sal","Serve 4","150 g de chocolate amargo 70% em quadrados;8 amêndoas tostadas;uma pitada de flor de sal;framboesas frescas (opcional)","Deixe o chocolate em temperatura ambiente.|Disponha os quadrados em um prato com as amêndoas.|Finalize com a flor de sal e as framboesas, se quiser.|Sirva junto com o vinho, em pequenas mordidas."],
+  "Cabernet Sauvignon|leve":["Cogumelos salteados com alecrim","Serve 4","400 g de cogumelos (paris e shimeji);2 colheres (sopa) de azeite;2 dentes de alho fatiados;1 ramo de alecrim;sal e pimenta;salsinha picada","Limpe os cogumelos com papel úmido e corte os maiores ao meio.|Aqueça o azeite em fogo alto e doure os cogumelos sem mexer demais, cerca de 5 minutos.|Junte o alho e o alecrim e salteie por mais 2 minutos.|Tempere com sal e pimenta e finalize com salsinha."],
+
+  "Malbec|principal":["Entrecôte com chimichurri","Serve 4","4 entrecôtes de cerca de 250 g;sal grosso;1 maço de salsinha picada;3 dentes de alho picados;1 colher (chá) de orégano;1/2 xícara de azeite;3 colheres (sopa) de vinagre de vinho tinto;uma pitada de pimenta calabresa","Misture salsinha, alho, orégano, azeite, vinagre e pimenta calabresa. Deixe o chimichurri descansar por 30 minutos.|Tempere os entrecôtes com sal grosso e deixe fora da geladeira por 20 minutos.|Grelhe em frigideira bem quente por 3 a 4 minutos de cada lado, para o ponto médio.|Descanse a carne por 5 minutos, fatie e sirva com o chimichurri por cima."],
+  "Malbec|petisco":["Empanadas de carne assadas","Rende 12 unidades","12 discos de massa de empanada;300 g de carne moída;1 cebola picada;2 colheres (sopa) de azeite;1 colher (chá) de cominho;1 colher (chá) de páprica;2 ovos cozidos picados;azeitonas picadas;1 gema para pincelar","Refogue a cebola no azeite, junte a carne e os temperos e cozinhe até secar. Deixe esfriar.|Misture o ovo e as azeitonas ao recheio.|Coloque uma colher de recheio em cada disco, dobre e feche as bordas apertando com um garfo.|Pincele com a gema e asse a 200°C por 20 a 25 minutos, até dourar."],
+  "Malbec|sobremesa":["Brownie com frutas vermelhas","Serve 8","200 g de chocolate meio amargo;100 g de manteiga;3 ovos;3/4 de xícara de açúcar;1/2 xícara de farinha de trigo;uma pitada de sal;200 g de frutas vermelhas","Derreta o chocolate com a manteiga em banho-maria e deixe amornar.|Bata os ovos com o açúcar só até misturar, junte o chocolate e depois a farinha com o sal.|Despeje em forma untada de 20 cm e asse a 180°C por cerca de 25 minutos. O centro deve ficar úmido.|Sirva morno com as frutas vermelhas por cima."],
+  "Malbec|leve":["Berinjela assada com molho de tomate defumado","Serve 4","2 berinjelas;4 colheres (sopa) de azeite;4 tomates maduros picados;1 cebola picada;2 dentes de alho;1 colher (chá) de páprica defumada;sal;manjericão","Corte as berinjelas ao meio, faça cortes em grade na polpa, regue com azeite e sal e asse a 200°C por 35 a 40 minutos.|Refogue a cebola e o alho no azeite, junte os tomates e a páprica e cozinhe por 15 minutos, até virar um molho.|Cubra as berinjelas com o molho e finalize com manjericão."],
+
+  "Syrah|principal":["Costelinha barbecue","Serve 4","1,2 kg de costelinha suína;sal;1 colher (sopa) de páprica defumada;1 colher (sopa) de açúcar mascavo;1 xícara de molho barbecue","Tempere a costelinha com sal, páprica e açúcar mascavo.|Embrulhe em papel-alumínio e asse a 150°C por 2 horas e meia.|Abra, pincele com o molho barbecue e leve ao forno a 200°C por 15 minutos, até caramelizar.|Sirva com mais molho à parte."],
+  "Syrah|petisco":["Linguiça artesanal na brasa com vinagrete","Serve 4","500 g de linguiça toscana;2 tomates picados;1 cebola picada;1/2 pimentão picado;2 colheres (sopa) de azeite;1 colher (sopa) de vinagre;salsinha;sal;pão e mostarda para servir","Grelhe a linguiça em fogo médio por 20 a 25 minutos, virando, até dourar e cozinhar por dentro.|Misture tomate, cebola, pimentão, azeite, vinagre, salsinha e sal para o vinagrete.|Fatie a linguiça e sirva com o vinagrete, o pão e a mostarda."],
+  "Syrah|sobremesa":["Ganache de chocolate com pimenta rosa","Serve 6","200 g de chocolate meio amargo picado;1/2 xícara de creme de leite fresco;1 colher (sopa) de pimenta rosa;uma pitada de flor de sal","Aqueça o creme de leite até quase ferver e despeje sobre o chocolate. Espere 1 minuto e mexa até ficar liso.|Distribua em taças pequenas e leve à geladeira por 1 hora.|Finalize com a pimenta rosa levemente amassada e a flor de sal."],
+  "Syrah|leve":["Legumes grelhados com páprica defumada","Serve 4","1 abobrinha;1 berinjela;1 pimentão vermelho;1 cebola roxa;3 colheres (sopa) de azeite;1 colher (chá) de páprica defumada;sal;suco de 1/2 limão","Corte os legumes em fatias grossas ou tiras.|Misture com azeite, páprica e sal.|Grelhe em frigideira ou grelha bem quente por 3 a 4 minutos de cada lado, até marcar.|Finalize com um fio de azeite e o suco de limão."],
+
+  "Merlot|principal":["Medalhão ao molho de vinho","Serve 4","4 medalhões de filé mignon (cerca de 150 g cada);sal e pimenta;1 colher (sopa) de azeite;1 colher (sopa) de manteiga;1 echalota ou 1/2 cebola picada;1 xícara de vinho tinto;1/2 xícara de caldo de carne;1 colher (sopa) de manteiga gelada","Tempere os medalhões e sele no azeite e na manteiga por 3 minutos de cada lado. Reserve cobertos.|Na mesma panela, refogue a cebola, junte o vinho e deixe reduzir pela metade.|Acrescente o caldo e reduza até engrossar levemente. Fora do fogo, bata a manteiga gelada para dar brilho.|Sirva os medalhões com o molho por cima."],
+  "Merlot|petisco":["Brie assado com geleia","Serve 4","1 queijo brie pequeno (cerca de 200 g);3 colheres (sopa) de geleia de frutas vermelhas;nozes picadas;torradinhas","Coloque o brie inteiro em um refratário pequeno.|Cubra com a geleia e as nozes e asse a 180°C por 8 a 10 minutos, até amolecer.|Sirva quente com as torradinhas."],
+  "Merlot|sobremesa":["Trufas de chocolate ao leite","Rende cerca de 20","300 g de chocolate ao leite picado;1/2 xícara de creme de leite fresco;1 colher (sopa) de manteiga;cacau em pó para enrolar","Aqueça o creme de leite até quase ferver e despeje sobre o chocolate. Junte a manteiga e mexa até ficar liso.|Leve à geladeira por cerca de 2 horas, até firmar.|Enrole bolinhas com as mãos e passe no cacau. Guarde na geladeira até a hora de servir."],
+  "Merlot|leve":["Risoto de cogumelos","Serve 4","1 1/2 xícara de arroz arbóreo;300 g de cogumelos fatiados;1 cebola picada;2 dentes de alho;1/2 xícara de vinho branco;1 litro de caldo de legumes quente;2 colheres (sopa) de manteiga;1/2 xícara de parmesão ralado;sal e pimenta","Doure os cogumelos na manteiga em fogo alto e reserve.|Refogue a cebola e o alho, junte o arroz e mexa por 2 minutos. Acrescente o vinho e deixe evaporar.|Adicione o caldo aos poucos, mexendo, por cerca de 18 minutos.|Volte os cogumelos, finalize com parmesão e acerte o sal."],
+
+  "Pinot Noir|principal":["Frango assado com ervas","Serve 4","8 sobrecoxas de frango com pele;4 colheres (sopa) de azeite;3 dentes de alho amassados;1 colher (sopa) de tomilho;1 colher (sopa) de alecrim picado;suco e raspas de 1 limão;sal e pimenta","Misture azeite, alho, ervas, limão, sal e pimenta e esfregue no frango. Deixe marinar por pelo menos 1 hora.|Disponha em assadeira com a pele para cima e asse a 200°C por 40 a 45 minutos, até dourar.|Regue com o caldo da assadeira e descanse 5 minutos antes de servir."],
+  "Pinot Noir|petisco":["Tábua com presunto cru, brie e figos","Serve 4","100 g de presunto cru;200 g de brie;6 figos frescos (ou 8 secos);um punhado de nozes;2 colheres (sopa) de mel;1 baguete fatiada","Corte os figos ao meio e o brie em fatias.|Monte a tábua com os frios, o queijo, os figos e as nozes.|Regue o brie com um fio de mel e sirva com o pão."],
+  "Pinot Noir|sobremesa":["Tarte de cereja","Serve 8","Massa: 1 1/2 xícara de farinha;100 g de manteiga gelada em cubos;1/4 de xícara de açúcar;1 gema;2 a 3 colheres (sopa) de água gelada;Recheio: 400 g de cerejas sem caroço (ou frutas vermelhas);1/2 xícara de açúcar;1 colher (sopa) de amido de milho;suco de 1/2 limão","Misture farinha, açúcar e manteiga com as pontas dos dedos até virar farofa. Junte a gema e a água e forme a massa. Descanse 30 minutos na geladeira.|Forre uma forma de 24 cm, fure com um garfo e asse a 180°C por 15 minutos.|Cozinhe as cerejas com açúcar, amido e limão por 5 minutos, até engrossar.|Recheie a massa e asse por mais 20 minutos. Sirva morna ou fria."],
+  "Pinot Noir|leve":["Salada morna de beterraba com queijo de cabra","Serve 4","4 beterrabas médias;2 colheres (sopa) de azeite;1 colher (sopa) de vinagre balsâmico;100 g de queijo de cabra;um punhado de nozes;rúcula;1 colher (sopa) de mel;sal","Cozinhe as beterrabas com casca em água por 40 minutos ou asse embrulhadas a 190°C por 1 hora, até ficarem macias.|Descasque e corte em gomos ainda mornas. Tempere com azeite, balsâmico e sal.|Monte sobre a rúcula, esfarele o queijo de cabra, junte as nozes e finalize com o mel."],
+
+  "Sangiovese|principal":["Lasanha à bolonhesa","Serve 6","500 g de carne moída;1 cebola;2 dentes de alho;1 cenoura ralada;700 ml de molho de tomate;250 g de massa de lasanha;500 g de muçarela fatiada;parmesão ralado;Molho branco: 3 colheres (sopa) de manteiga;3 colheres (sopa) de farinha;1 litro de leite;noz-moscada;sal","Refogue cebola, alho e cenoura, junte a carne e doure. Acrescente o molho de tomate e cozinhe por 20 minutos.|Para o molho branco, derreta a manteiga, junte a farinha, adicione o leite aos poucos mexendo até engrossar e tempere com sal e noz-moscada.|Monte em camadas: molho, massa, bolonhesa, muçarela e molho branco. Repita e finalize com muçarela e parmesão.|Cubra com papel-alumínio e asse a 200°C por 30 minutos. Retire o papel e deixe dourar por 10 minutos."],
+  "Sangiovese|petisco":["Bruschetta de tomate e manjericão","Serve 4","1 baguete ou ciabatta fatiada;4 tomates maduros em cubos;2 dentes de alho;3 colheres (sopa) de azeite;1/2 xícara de manjericão;1 colher (chá) de vinagre balsâmico;sal","Toste as fatias de pão no forno a 200°C por 5 a 7 minutos e esfregue um dente de alho em cada uma.|Misture o tomate com azeite, balsâmico, sal e manjericão picado.|Cubra as torradas com a mistura na hora de servir, para não umedecer o pão."],
+  "Sangiovese|sobremesa":["Cantucci com amêndoas","Rende cerca de 30","250 g de farinha de trigo;200 g de açúcar;1 colher (chá) de fermento em pó;uma pitada de sal;2 ovos;150 g de amêndoas inteiras;raspas de 1 laranja","Misture os secos, junte os ovos e as raspas até formar uma massa firme. Incorpore as amêndoas.|Forme dois rolos e asse a 180°C por 25 minutos, até firmarem.|Deixe amornar, corte em fatias diagonais de 1,5 cm e volte ao forno por 10 minutos, virando na metade.|Esfrie por completo para ficarem crocantes."],
+  "Sangiovese|leve":["Massa ao molho pomodoro","Serve 4","320 g de espaguete;500 g de tomates maduros picados;3 dentes de alho;4 colheres (sopa) de azeite;manjericão;sal;parmesão para servir","Aqueça o azeite com o alho sem deixar dourar. Junte os tomates e cozinhe em fogo médio por 15 a 20 minutos, até virar um molho.|Cozinhe o espaguete em água salgada até ficar al dente.|Misture a massa ao molho com um pouco da água do cozimento, finalize com manjericão e parmesão."],
+
+  "Barbera|principal":["Ragú de linguiça com pappardelle","Serve 4","400 g de linguiça toscana sem a tripa;1 cebola;1 cenoura;1 talo de aipo;2 dentes de alho;1 xícara de vinho tinto;500 ml de passata de tomate;2 colheres (sopa) de azeite;400 g de pappardelle;parmesão","Doure a linguiça esfarelada no azeite.|Junte cebola, cenoura, aipo e alho picados e refogue por 5 minutos.|Acrescente o vinho e deixe evaporar, junte a passata e cozinhe em fogo baixo por 40 minutos.|Cozinhe o pappardelle, misture ao ragú e sirva com parmesão."],
+  "Barbera|petisco":["Tábua de salame e provolone","Serve 4","150 g de salame fatiado;200 g de provolone;100 g de azeitonas;picles;1 baguete fatiada;azeite e orégano","Corte o provolone em fatias grossas e regue com azeite e orégano. Se quiser, grelhe por 2 minutos de cada lado até dourar.|Monte a tábua com o salame, o provolone, as azeitonas e os picles.|Sirva com o pão."],
+  "Barbera|sobremesa":["Cerejas cobertas com chocolate","Serve 4","150 g de chocolate meio amargo;200 g de cerejas frescas com cabinho (bem secas)","Derreta o chocolate em banho-maria.|Segure cada cereja pelo cabinho e mergulhe no chocolate até cobrir quase tudo.|Apoie sobre papel manteiga e leve à geladeira por 20 minutos, até firmar."],
+  "Barbera|leve":["Risoto de funghi","Serve 4","20 g de funghi secchi;1 1/2 xícara de arroz arbóreo;1 cebola picada;2 dentes de alho;1/2 xícara de vinho branco;1 litro de caldo de legumes quente;2 colheres (sopa) de manteiga;1/2 xícara de parmesão","Hidrate o funghi em 1 xícara de água morna por 20 minutos. Escorra, pique e coe a água para juntar ao caldo.|Refogue a cebola e o alho na manteiga, junte o arroz e o funghi e mexa por 2 minutos. Acrescente o vinho.|Adicione o caldo aos poucos, mexendo, por cerca de 18 minutos.|Finalize com parmesão e uma noz de manteiga."],
+
+  "Grenache|principal":["Costeletas de cordeiro com ervas","Serve 4","8 costeletas de cordeiro;3 dentes de alho amassados;2 ramos de alecrim;1 colher (sopa) de tomilho;3 colheres (sopa) de azeite;sal e pimenta;limão para servir","Misture alho, ervas, azeite, sal e pimenta e esfregue nas costeletas. Marine por 1 hora.|Grelhe em frigideira bem quente por 3 minutos de cada lado, para o ponto rosado.|Descanse 5 minutos e sirva com limão."],
+  "Grenache|petisco":["Azeitonas, queijo de cabra e presunto","Serve 4","150 g de azeitonas;150 g de queijo de cabra;100 g de presunto cru;2 colheres (sopa) de mel;tomilho;torradas","Disponha o queijo de cabra em um prato e regue com mel e tomilho.|Acrescente as azeitonas e o presunto em fatias finas.|Sirva com as torradas."],
+  "Grenache|sobremesa":["Frutas assadas com canela","Serve 4","4 pêssegos (ou 3 maçãs ou peras);2 colheres (sopa) de mel;1 colher (chá) de canela;1 colher (sopa) de manteiga;iogurte grego para servir","Corte as frutas ao meio ou em gomos e disponha em um refratário.|Regue com o mel, polvilhe a canela e distribua pedacinhos de manteiga.|Asse a 180°C por 20 a 25 minutos. Sirva morna com iogurte."],
+  "Grenache|leve":["Legumes assados com ervas","Serve 4","2 pimentões;2 berinjelas;1 abobrinha;3 dentes de alho;3 colheres (sopa) de azeite;1 colher (chá) de orégano;sal;vinagre balsâmico","Corte os legumes em pedaços grandes e misture com azeite, alho, orégano e sal.|Asse a 220°C por 30 a 35 minutos, virando na metade, até dourar.|Finalize com um fio de balsâmico e sirva morno ou frio."],
+
+  "Chardonnay|principal":["Frango ao molho cremoso","Serve 4","4 filés de peito de frango;sal e pimenta;2 colheres (sopa) de azeite;1 cebola pequena picada;2 dentes de alho;1/2 xícara de vinho branco;200 ml de creme de leite fresco;1 colher (sopa) de mostarda dijon;salsinha","Tempere os filés e doure no azeite por 4 minutos de cada lado. Reserve.|Na mesma panela, refogue a cebola e o alho, junte o vinho e deixe reduzir pela metade.|Acrescente o creme de leite e a mostarda, mexa até engrossar levemente.|Volte o frango ao molho por 3 minutos e finalize com salsinha."],
+  "Chardonnay|petisco":["Brie com castanhas e mel","Serve 4","1 queijo brie (cerca de 200 g);1/2 xícara de castanhas picadas;2 colheres (sopa) de mel;tomilho;torradas","Coloque o brie em um refratário e cubra com as castanhas e o mel.|Asse a 180°C por 8 a 10 minutos, até amolecer.|Finalize com tomilho e sirva com as torradas."],
+  "Chardonnay|sobremesa":["Torta de maçã","Serve 8","Massa: 1 1/2 xícara de farinha;100 g de manteiga gelada;2 colheres (sopa) de açúcar;1 ovo;uma pitada de sal;Recheio: 4 maçãs fatiadas;3 colheres (sopa) de açúcar;1 colher (chá) de canela;suco de 1/2 limão;1 colher (sopa) de manteiga","Misture farinha, açúcar, sal e manteiga até virar farofa, junte o ovo e forme a massa. Descanse 30 minutos na geladeira.|Misture as maçãs com açúcar, canela e limão.|Forre uma forma de 24 cm com a massa, coloque o recheio e distribua a manteiga em pedacinhos.|Asse a 180°C por 40 a 45 minutos, até dourar."],
+  "Chardonnay|leve":["Risoto de aspargos","Serve 4","1 1/2 xícara de arroz arbóreo;1 maço de aspargos (cerca de 300 g);1 cebola picada;1/2 xícara de vinho branco;1 litro de caldo de legumes quente;2 colheres (sopa) de manteiga;parmesão;raspas de limão","Corte os aspargos em rodelas, reservando as pontas. Cozinhe as pontas por 2 minutos e reserve.|Refogue a cebola na manteiga, junte o arroz e o vinho.|Adicione o caldo aos poucos, mexendo. Nos últimos 8 minutos, junte as rodelas de aspargo.|Finalize com manteiga, parmesão, as pontas e as raspas de limão."],
+
+  "Sauvignon Blanc|principal":["Peixe branco grelhado com limão e ervas","Serve 4","4 filés de peixe branco (180 g cada);sal e pimenta;2 colheres (sopa) de azeite;2 limões;2 colheres (sopa) de salsinha;1 colher (sopa) de cebolinha;1 dente de alho picado","Tempere os filés com sal, pimenta e suco de meio limão.|Grelhe em frigideira untada com azeite por 3 a 4 minutos de cada lado.|Misture salsinha, cebolinha, alho e azeite e espalhe sobre o peixe.|Sirva com fatias de limão."],
+  "Sauvignon Blanc|petisco":["Ceviche","Serve 4","400 g de peixe branco fresco, próprio para consumo cru;suco de 6 limões;1/2 cebola roxa fatiada fina;1 pimenta dedo-de-moça sem sementes;2 colheres (sopa) de coentro;sal;batata-doce cozida para acompanhar","Corte o peixe em cubos de 2 cm.|Misture com sal, suco de limão, cebola e pimenta e deixe por 10 a 15 minutos na geladeira.|Finalize com coentro e sirva imediatamente, bem gelado, com a batata-doce."],
+  "Sauvignon Blanc|sobremesa":["Sorbet de limão","Serve 6","1 xícara de açúcar;1 xícara de água;1 xícara de suco de limão-siciliano (4 a 5 limões);raspas de 1 limão","Ferva o açúcar com a água por 3 minutos e deixe esfriar.|Misture o suco e as raspas à calda fria.|Leve ao congelador em um recipiente raso e mexa com um garfo a cada 40 minutos, por 3 vezes, até ficar cremoso."],
+  "Sauvignon Blanc|leve":["Salada de queijo de cabra e ervas frescas","Serve 4","2 punhados de folhas verdes;150 g de queijo de cabra;1 pepino fatiado;1 colher (sopa) de cebolinha;1 colher (sopa) de salsinha;hortelã;3 colheres (sopa) de azeite;1 colher (sopa) de suco de limão;1 colher (chá) de mostarda;sal","Misture azeite, limão, mostarda e sal para o molho.|Monte as folhas com o pepino e as ervas.|Esfarele o queijo de cabra por cima e regue com o molho na hora de servir."],
+
+  "Riesling|principal":["Peito de pato com molho agridoce","Serve 2","2 peitos de pato (cerca de 300 g cada);sal e pimenta;1/3 de xícara de geleia de laranja ou damasco;2 colheres (sopa) de suco de laranja;1 colher (sopa) de shoyu","Faça cortes em grade na pele do pato e tempere com sal e pimenta.|Coloque na frigideira fria, com a pele para baixo, e ligue o fogo médio. Deixe por 8 a 10 minutos para soltar a gordura. Vire e doure por 4 minutos.|Descanse a carne por 5 minutos.|Aqueça a geleia com o suco e o shoyu por 3 minutos, fatie o pato e sirva com o molho."],
+  "Riesling|petisco":["Queijo azul com mel e pera","Serve 4","200 g de queijo azul;3 colheres (sopa) de mel;1 pera fatiada;um punhado de nozes;torradas","Disponha o queijo e as fatias de pera em uma tábua.|Regue com mel e distribua as nozes.|Sirva com as torradas."],
+  "Riesling|sobremesa":["Tarte de pêssego","Serve 8","Massa: 1 1/2 xícara de farinha;100 g de manteiga gelada;1/4 de xícara de açúcar;1 gema;2 a 3 colheres (sopa) de água gelada;Recheio: 4 pêssegos maduros fatiados;3 colheres (sopa) de açúcar;1 colher (sopa) de amido de milho;1 colher (chá) de baunilha","Faça a massa misturando farinha, açúcar e manteiga até virar farofa. Junte a gema e a água. Descanse 30 minutos na geladeira.|Forre uma forma de 24 cm e asse a 180°C por 15 minutos.|Misture os pêssegos com açúcar, amido e baunilha e distribua sobre a massa.|Asse por mais 25 a 30 minutos, até dourar."],
+  "Riesling|leve":["Salada de frutas, castanhas e folhas","Serve 4","2 punhados de rúcula ou espinafre baby;1 pera fatiada;1 maçã verde fatiada;1/2 xícara de uvas;um punhado de castanhas;2 colheres (sopa) de azeite;1 colher (sopa) de suco de limão;1 colher (chá) de mel","Misture azeite, limão e mel para o molho.|Monte as folhas com as frutas e as castanhas.|Regue com o molho na hora de servir."],
+
+  "Vinho Verde|principal":["Bacalhau à lagareiro","Serve 4","4 lombos de bacalhau dessalgado (cerca de 200 g cada);8 batatas pequenas;1/2 xícara de azeite;4 dentes de alho laminados;salsinha;pimenta;azeitonas","Cozinhe as batatas com casca até ficarem macias. Amasse levemente cada uma com a palma da mão.|Asse o bacalhau a 200°C por 15 minutos.|Aqueça o azeite com o alho sem deixar dourar demais.|Sirva o bacalhau com as batatas, regue com o azeite de alho e finalize com salsinha e azeitonas."],
+  "Vinho Verde|petisco":["Bolinhos de bacalhau","Rende cerca de 20","300 g de bacalhau dessalgado e cozido;300 g de batata cozida;1 cebola ralada;2 ovos;salsinha picada;pimenta e noz-moscada;óleo para fritar","Desfie o bacalhau e amasse as batatas.|Misture tudo com a cebola, os ovos, a salsinha e os temperos.|Modele os bolinhos com duas colheres e frite em óleo quente até dourar.|Escorra em papel-toalha e sirva quente."],
+  "Vinho Verde|sobremesa":["Salada de frutas cítricas","Serve 4","2 laranjas;1 toranja;2 tangerinas;1 colher (sopa) de mel;suco de 1 limão;folhas de hortelã","Descasque as frutas removendo a parte branca e corte em gomos ou rodelas.|Misture o mel ao suco de limão e regue as frutas.|Gele por 30 minutos e finalize com hortelã."],
+  "Vinho Verde|leve":["Salada de folhas com vinagrete de limão","Serve 4","folhas variadas;1 pepino;tomates-cereja;3 colheres (sopa) de azeite;2 colheres (sopa) de suco de limão;1 colher (chá) de mostarda;uma pitada de açúcar;sal","Misture azeite, limão, mostarda, açúcar e sal para o vinagrete.|Monte as folhas com o pepino e os tomates.|Tempere só na hora de servir para manter as folhas crocantes."],
+
+  "Rosé|principal":["Salmão grelhado com limão e endro","Serve 4","4 filés de salmão (180 g cada);sal e pimenta;1 colher (sopa) de azeite;suco e raspas de 1 limão;1 colher (sopa) de endro ou salsinha","Tempere o salmão com sal, pimenta, azeite e suco de limão. Deixe por 10 minutos.|Grelhe por 4 minutos do lado da pele e 2 a 3 minutos do outro, até dourar por fora e ficar rosado por dentro.|Finalize com as raspas de limão e o endro."],
+  "Rosé|petisco":["Presunto cru com melão e muçarela de búfala","Serve 4","1/2 melão;150 g de presunto cru;150 g de muçarela de búfala;folhas de manjericão;azeite;pimenta-do-reino","Corte o melão em gomos finos e a muçarela em fatias.|Envolva os gomos de melão com o presunto cru.|Monte em um prato com a muçarela e o manjericão. Finalize com azeite e pimenta."],
+  "Rosé|sobremesa":["Morangos com creme","Serve 4","400 g de morangos;200 ml de creme de leite fresco bem gelado;2 colheres (sopa) de açúcar de confeiteiro;1 colher (chá) de baunilha;hortelã","Bata o creme de leite com o açúcar e a baunilha até formar um chantilly macio.|Lave e corte os morangos ao meio.|Sirva os morangos com o creme e folhas de hortelã."],
+  "Rosé|leve":["Salada caprese","Serve 4","4 tomates maduros;250 g de muçarela de búfala;folhas de manjericão;3 colheres (sopa) de azeite;sal;vinagre balsâmico (opcional)","Fatie os tomates e a muçarela.|Intercale as fatias em um prato com as folhas de manjericão.|Tempere com azeite e sal e, se quiser, um fio de balsâmico."],
+
+  "Espumante Brut|principal":["Camarão ao alho e óleo","Serve 4","500 g de camarão médio limpo;4 dentes de alho laminados;4 colheres (sopa) de azeite;uma pitada de pimenta calabresa;suco de 1/2 limão;salsinha;sal","Tempere os camarões com sal e limão.|Aqueça o azeite com o alho e a pimenta em fogo médio, sem deixar queimar.|Junte os camarões e cozinhe por 2 a 3 minutos de cada lado, até ficarem rosados.|Finalize com salsinha e sirva com arroz ou pão."],
+  "Espumante Brut|petisco":["Tempurá de legumes","Serve 4","1 abobrinha;1 cenoura;brócolis;1 ovo;1 xícara de água bem gelada;1 xícara de farinha de trigo;óleo para fritar;molho de shoyu com limão","Corte os legumes em tiras ou buquês pequenos.|Misture o ovo, a água gelada e a farinha rapidamente. Pode ficar com grumos.|Passe os legumes na massa e frite em óleo a 180°C por 2 a 3 minutos, até dourar de leve.|Escorra em papel-toalha e sirva na hora com o molho."],
+  "Espumante Brut|sobremesa":["Tortinha de limão","Rende 6 unidades","200 g de biscoito maisena triturado;100 g de manteiga derretida;1 lata de leite condensado;1 caixinha de creme de leite;1/2 xícara de suco de limão;raspas de 1 limão","Misture o biscoito com a manteiga e forre forminhas, apertando bem. Leve à geladeira por 30 minutos.|Misture o leite condensado, o creme de leite e o suco de limão até engrossar.|Recheie as bases e leve à geladeira por 3 horas.|Finalize com as raspas de limão."],
+  "Espumante Brut|leve":["Salada de folhas com ricota fresca e pera","Serve 4","folhas variadas;200 g de ricota fresca;1 pera fatiada;um punhado de pistaches ou nozes;3 colheres (sopa) de azeite;1 colher (sopa) de suco de limão;sal","Monte as folhas com a pera fatiada.|Esfarele a ricota por cima e junte as nozes.|Tempere com azeite, limão e sal na hora de servir."],
+
+  "Prosecco|principal":["Pizza margherita caseira","Rende 2 pizzas","3 xícaras de farinha de trigo;1 sachê (10 g) de fermento biológico seco;1 colher (chá) de sal;1 colher (chá) de açúcar;1 xícara de água morna;2 colheres (sopa) de azeite;1/2 xícara de molho de tomate;200 g de muçarela;manjericão","Misture farinha, fermento, sal e açúcar, junte a água e o azeite e sove por 8 minutos. Deixe descansar coberta por 1 hora.|Divida em duas partes e abra em discos finos.|Espalhe o molho, cubra com a muçarela e asse a 250°C por 10 a 12 minutos.|Finalize com manjericão fresco."],
+  "Prosecco|petisco":["Torradas com ricota, presunto cru e melão","Serve 4","1 baguete fatiada;200 g de ricota fresca;8 fatias de presunto cru;1/2 melão em fatias finas;azeite;pimenta-do-reino","Toste as fatias de baguete no forno a 200°C por 5 minutos.|Espalhe a ricota sobre cada torrada.|Cubra com uma fatia de melão e presunto cru. Finalize com azeite e pimenta."],
+  "Prosecco|sobremesa":["Panna cotta de frutas vermelhas","Serve 6","400 ml de creme de leite fresco;200 ml de leite;1/3 de xícara de açúcar;1 colher (chá) de baunilha;1 envelope (12 g) de gelatina sem sabor hidratada em 3 colheres (sopa) de água;200 g de frutas vermelhas;2 colheres (sopa) de açúcar","Aqueça o creme, o leite e o açúcar sem deixar ferver. Fora do fogo, junte a baunilha e a gelatina hidratada e mexa até dissolver.|Distribua em taças e leve à geladeira por 4 horas.|Cozinhe as frutas com o açúcar por 5 minutos para fazer uma calda e deixe esfriar.|Sirva a panna cotta com a calda por cima."],
+  "Prosecco|leve":["Focaccia de tomate-cereja e alecrim","Serve 6","3 xícaras de farinha de trigo;1 sachê (7 g) de fermento biológico seco;1 1/4 xícara de água morna;3 colheres (sopa) de azeite;1 colher (chá) de sal;tomates-cereja;alecrim;flor de sal","Misture a farinha, o fermento, o sal, a água e 2 colheres de azeite. Deixe crescer por 1 hora e meia.|Espalhe a massa em assadeira untada com azeite e faça furinhos com os dedos.|Distribua os tomates, o alecrim e a flor de sal e regue com azeite.|Asse a 220°C por 20 a 25 minutos, até dourar."],
+
+  "Cava Brut|principal":["Paella de frutos do mar","Serve 4","2 xícaras de arroz bomba ou arbóreo;4 xícaras de caldo de peixe quente;300 g de camarão limpo;300 g de lulas em anéis;1 cebola;1 pimentão vermelho;3 dentes de alho;1 xícara de tomate picado;1 colher (chá) de páprica;uma pitada de açafrão;azeite;ervilhas","Refogue cebola, alho e pimentão no azeite. Junte o tomate, a páprica e o açafrão.|Acrescente o arroz e mexa por 2 minutos. Adicione o caldo quente e cozinhe em fogo médio por 10 minutos sem mexer.|Distribua as lulas, os camarões e as ervilhas e cozinhe por mais 8 minutos.|Descanse 5 minutos coberta antes de servir."],
+  "Cava Brut|petisco":["Croquetas de jamón","Rende cerca de 20","3 colheres (sopa) de manteiga;1/2 xícara de farinha;2 1/2 xícaras de leite morno;150 g de presunto picado;noz-moscada;farinha de rosca;2 ovos batidos;óleo para fritar","Derreta a manteiga, junte a farinha e mexa por 2 minutos. Adicione o leite aos poucos até formar um creme espesso. Junte o presunto e a noz-moscada.|Espalhe em um prato e leve à geladeira por 4 horas, até firmar.|Modele croquetes, passe nos ovos e na farinha de rosca.|Frite em óleo a 180°C até dourar. Escorra e sirva quentes."],
+  "Cava Brut|sobremesa":["Tarte de frutas com creme","Serve 8","Massa: 1 1/2 xícara de farinha;100 g de manteiga gelada;1/4 de xícara de açúcar;1 gema;Creme: 2 xícaras de leite;3 gemas;1/3 de xícara de açúcar;2 colheres (sopa) de amido;1 colher (chá) de baunilha;frutas frescas","Faça a massa misturando os ingredientes até formar uma bola. Descanse 30 minutos, forre uma forma e asse a 180°C por 20 minutos.|Cozinhe o leite com gemas, açúcar, amido e baunilha mexendo até engrossar. Deixe esfriar.|Recheie a massa fria com o creme e decore com as frutas."],
+  "Cava Brut|leve":["Tortilha espanhola","Serve 4","5 ovos;3 batatas médias fatiadas;1 cebola fatiada;1/2 xícara de azeite;sal","Cozinhe as batatas e a cebola no azeite em fogo baixo por 20 minutos, até ficarem macias. Escorra o excesso de azeite.|Misture com os ovos batidos e sal.|Cozinhe em frigideira antiaderente em fogo baixo por 5 minutos, vire com ajuda de um prato e doure o outro lado por 4 minutos."],
+
+  "Espumante Demi-Sec|principal":["Frango agridoce","Serve 4","600 g de peito de frango em cubos;2 colheres (sopa) de amido;1 pimentão em cubos;1 cebola em pedaços;1/2 xícara de abacaxi picado;óleo;Molho: 3 colheres (sopa) de ketchup;2 colheres (sopa) de vinagre;2 colheres (sopa) de açúcar;1 colher (sopa) de shoyu;1/2 xícara de água","Passe o frango no amido e frite em fogo alto até dourar. Reserve.|Refogue o pimentão e a cebola por 2 minutos.|Misture os ingredientes do molho, junte à panela e deixe ferver até engrossar.|Volte o frango, adicione o abacaxi e cozinhe por mais 2 minutos."],
+  "Espumante Demi-Sec|petisco":["Crostini de cream cheese com geleia","Serve 4","1 baguete fatiada;150 g de cream cheese;4 colheres (sopa) de geleia de pimenta ou morango;nozes picadas","Toste as fatias de baguete no forno a 200°C por 5 minutos.|Espalhe o cream cheese sobre cada fatia.|Cubra com uma colher de geleia e as nozes."],
+  "Espumante Demi-Sec|sobremesa":["Bolo simples de baunilha com chantilly e morangos","Serve 10","3 ovos;1 xícara de açúcar;1/2 xícara de óleo;1 xícara de leite;2 xícaras de farinha;1 colher (sopa) de fermento;400 ml de creme de leite fresco;2 colheres (sopa) de açúcar de confeiteiro;morangos","Bata ovos, açúcar e óleo, junte o leite e a farinha e por último o fermento.|Asse em forma untada a 180°C por 35 a 40 minutos. Deixe esfriar.|Bata o creme de leite com o açúcar de confeiteiro até ficar firme.|Cubra o bolo com o chantilly e decore com os morangos."],
+  "Espumante Demi-Sec|leve":["Salada de folhas com manga e queijo","Serve 4","2 punhados de folhas;1 manga madura em cubos;150 g de queijo minas frescal;nozes;3 colheres (sopa) de azeite;1 colher (sopa) de mel;1 colher (sopa) de suco de limão","Misture azeite, mel e limão.|Monte as folhas com a manga, o queijo em cubos e as nozes.|Tempere na hora de servir."],
+
+  "Moscato|principal":["Camarão agridoce","Serve 4","500 g de camarão limpo;2 dentes de alho;1 colher (chá) de gengibre ralado;3 colheres (sopa) de ketchup;2 colheres (sopa) de mel;1 colher (sopa) de shoyu;1 colher (sopa) de vinagre de arroz;1 colher (chá) de amido dissolvido em 1/4 de xícara de água;cebolinha","Refogue o alho e o gengibre rapidamente, junte os camarões e salteie por 2 minutos.|Misture ketchup, mel, shoyu, vinagre e o amido dissolvido e despeje na panela.|Cozinhe até o molho engrossar e brilhar, cerca de 2 minutos.|Finalize com cebolinha."],
+  "Moscato|petisco":["Queijo fresco com frutas e mel","Serve 4","250 g de queijo minas frescal ou ricota fresca;1 xícara de uvas;1 pêssego ou 4 figos;2 colheres (sopa) de mel;hortelã","Fatie o queijo e as frutas.|Disponha em um prato e regue com o mel.|Finalize com folhas de hortelã."],
+  "Moscato|sobremesa":["Pavê de frutas","Serve 8","1 pacote de biscoito champanhe;suco de laranja para umedecer;2 xícaras de leite;1 lata de leite condensado;2 colheres (sopa) de amido;2 gemas;1 caixinha de creme de leite;2 xícaras de morangos picados;1 xícara de uvas;1 pêssego em cubos","Cozinhe o leite, o leite condensado, o amido e as gemas mexendo até engrossar. Junte o creme de leite e deixe esfriar.|Umedeça os biscoitos no suco e monte camadas de biscoito, creme e frutas em um refratário.|Termine com creme e frutas e leve à geladeira por 4 horas."],
+  "Moscato|leve":["Salada de frutas, folhas e nozes","Serve 4","2 punhados de rúcula;1 manga em cubos;1 xícara de morangos fatiados;1/2 xícara de nozes;3 colheres (sopa) de azeite;1 colher (sopa) de mel;1 colher (sopa) de suco de limão","Misture azeite, mel e limão.|Monte as folhas com as frutas e as nozes.|Regue com o molho na hora de servir."],
+
+  "Moscatel|principal":["Lombo suíno com molho de laranja e mel","Serve 4","800 g de lombo suíno;sal e pimenta;2 dentes de alho;1 colher (sopa) de óleo;suco de 2 laranjas;2 colheres (sopa) de mel;1 colher (sopa) de mostarda dijon;1 colher (chá) de amido","Tempere o lombo com sal, pimenta e alho. Doure por todos os lados no óleo.|Asse a 180°C por 40 a 45 minutos, até o centro atingir 65°C. Descanse por 10 minutos.|Cozinhe o suco de laranja com o mel, a mostarda e o amido dissolvido até engrossar.|Fatie o lombo e sirva com o molho."],
+  "Moscatel|petisco":["Gorgonzola assado com mel e nozes","Serve 4","200 g de gorgonzola;2 colheres (sopa) de mel;1/4 de xícara de nozes;tomilho;torradas","Coloque o gorgonzola em um refratário pequeno e cubra com o mel e as nozes.|Asse a 180°C por 8 minutos, até começar a derreter.|Finalize com tomilho e sirva com torradas."],
+  "Moscatel|sobremesa":["Pudim de leite","Serve 10","1 lata de leite condensado;2 medidas da lata de leite;3 ovos;1 xícara de açúcar para a calda","Faça uma calda caramelizando o açúcar em fogo médio. Despeje em uma forma de pudim.|Bata no liquidificador o leite condensado, o leite e os ovos. Despeje sobre a calda.|Asse em banho-maria a 180°C por 50 a 60 minutos.|Deixe esfriar e leve à geladeira por 6 horas antes de desenformar."],
+  "Moscatel|leve":["Salada de queijo de cabra e figos","Serve 4","2 punhados de folhas;4 figos frescos;120 g de queijo de cabra;nozes;2 colheres (sopa) de mel;1 colher (sopa) de vinagre balsâmico;3 colheres (sopa) de azeite","Misture azeite, balsâmico e mel.|Monte as folhas com os figos em gomos, o queijo e as nozes.|Regue com o molho."],
+
+  "Porto|principal":["Filé com redução de Porto","Serve 4","4 filés mignon (150 g cada);sal e pimenta;1 colher (sopa) de manteiga;1 echalota picada;1 xícara de vinho do Porto tinto;1/2 xícara de caldo de carne;1 colher (sopa) de manteiga gelada","Tempere os filés e sele na manteiga por 3 a 4 minutos de cada lado. Reserve.|Na mesma panela, refogue a echalota, junte o Porto e reduza pela metade.|Acrescente o caldo e reduza até ficar encorpado. Fora do fogo, bata a manteiga gelada.|Sirva os filés com a redução por cima."],
+  "Porto|petisco":["Tábua de queijo azul, nozes e mel","Serve 4","200 g de queijo azul;1/2 xícara de nozes tostadas;3 colheres (sopa) de mel;1 pera fatiada;pão de nozes","Tire o queijo da geladeira 30 minutos antes.|Monte a tábua com o queijo, a pera, as nozes e o pão.|Regue com o mel na hora de servir."],
+  "Porto|sobremesa":["Torta de nozes","Serve 8","Massa: 1 1/2 xícara de farinha;100 g de manteiga gelada;1/4 de xícara de açúcar;1 gema;2 colheres (sopa) de água gelada;Recheio: 1 1/2 xícara de nozes picadas;3 ovos;3/4 de xícara de açúcar mascavo;1/2 xícara de mel;3 colheres (sopa) de manteiga derretida;1 colher (chá) de baunilha","Faça a massa, descanse por 30 minutos e forre uma forma de 24 cm. Asse a 180°C por 15 minutos.|Misture ovos, açúcar mascavo, mel, manteiga e baunilha e junte as nozes.|Despeje sobre a massa e asse a 175°C por 35 a 40 minutos, até firmar.|Deixe esfriar antes de fatiar."],
+  "Porto|leve":["Figos assados com queijo de cabra","Serve 4","6 figos frescos;120 g de queijo de cabra;2 colheres (sopa) de mel;um punhado de nozes ou pistaches;tomilho","Faça um corte em cruz no topo de cada figo e abra levemente.|Recheie com queijo de cabra e leve ao forno a 180°C por 8 minutos.|Finalize com mel, nozes e tomilho."]
+};
+
+/* ============================================================
+   CADASTRO (primeira vez em cada aparelho)
+   ============================================================ */
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScA6XgI8HnU7BuqTSpo4zjDbXlgEClLrYhlnVC5VG0is86GsQ/formResponse";
+const FIELDS={
+  nome:"entry.517896848",
+  whats:"entry.149801491",
+  resultado:"entry.1747273301",
+  // Pergunta "Aniversário" do Google Forms.
+  // Se um dia ficar vazio, o aniversário passa a ir junto no campo do resultado.
+  aniversario:"entry.1723717318"
+};
+// true = quem já se cadastrou continua gerando um registro a cada uso (para você acompanhar o uso do sistema)
+const REGISTRAR_USO_DE_QUEM_VOLTA=true;
+const LS_KEY="bt_lead_v1";
+
+function lerCadastro(){
+  try{const v=JSON.parse(localStorage.getItem(LS_KEY));return (v&&v.nome&&v.whats)?v:null;}catch(e){return null;}
+}
+function salvarCadastro(v){
+  try{localStorage.setItem(LS_KEY,JSON.stringify(v));}catch(e){}
+}
+
+function descricaoResultado(){
+  if(mode==='vinho')return 'Vinho sugerido: '+result.title;
+  return 'Prato sugerido: '+result.title+' | Vinho: '+answers[0];
+}
+
+function enviarRegistro(lead){
+  try{
+    const body=new URLSearchParams();
+    let resultado=descricaoResultado();
+    body.append(FIELDS.nome,lead.nome);
+    body.append(FIELDS.whats,lead.whats);
+    if(FIELDS.aniversario){
+      body.append(FIELDS.aniversario,lead.aniv||'');
+    }else if(lead.aniv){
+      resultado+=' | Aniversário: '+lead.aniv;
+    }
+    body.append(FIELDS.resultado,resultado);
+    fetch(FORM_URL,{method:'POST',body,mode:'no-cors'}).catch(()=>{});
+  }catch(e){}
+}
+
+function finishQuiz(){
+  result=(mode==='vinho')?resultadoVinho():resultadoComida();
+  const lead=lerCadastro();
+  if(lead){
+    if(REGISTRAR_USO_DE_QUEM_VOLTA)enviarRegistro(lead);
+    showResult();
+  }else{
+    showScreen('lead');
+  }
+}
+
+function submitLead(){
+  const nomeEl=document.getElementById('f-nome');
+  const whatsEl=document.getElementById('f-whats');
+  const anivEl=document.getElementById('f-aniv');
+  const nome=nomeEl.value.trim();
+  const whats=whatsEl.value.trim();
+  const aniv=anivEl.value.trim();
+  const okNome=nome.length>=2;
+  const okWhats=whats.replace(/\D/g,'').length>=10;
+  const m=aniv.match(/^(\d{2})\/(\d{2})$/);
+  const okAniv=!aniv||(m&&+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12);
+  nomeEl.classList.toggle('err',!okNome);
+  whatsEl.classList.toggle('err',!okWhats);
+  anivEl.classList.toggle('err',!okAniv);
+  if(!(okNome&&okWhats&&okAniv))return;
+  const lead={nome,whats,aniv};
+  salvarCadastro(lead);
+  enviarRegistro(lead);
+  showResult();
+}
+
+document.addEventListener('input',e=>{
+  if(e.target.id==='f-whats'){
+    let d=e.target.value.replace(/\D/g,'').slice(0,11),o=d;
+    if(d.length>2)o='('+d.slice(0,2)+') '+d.slice(2);
+    if(d.length>7)o='('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);
+    e.target.value=o;
+  }
+  if(e.target.id==='f-aniv'){
+    let d=e.target.value.replace(/\D/g,'').slice(0,4);
+    e.target.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d;
+  }
+});
+
+/* ============================================================
+   ESTADO
+   ============================================================ */
+let mode='vinho';
 let answers={};
 let current=0;
-let answered=false;
+let result=null;
 
+const strip=s=>(s||'').replace(/^[^\s]+ /,'');
+
+/* ============================================================
+   FLUXO DE PERGUNTAS
+   ============================================================ */
 function buildProgress(c){
   const bar=document.getElementById('progress');
   bar.innerHTML='';
-  for(let i=0;i<questions.length;i++){
+  const n=FLOWS[mode].length;
+  for(let i=0;i<n;i++){
     const d=document.createElement('div');
     d.className='pd'+(i<c?' done':'');
     bar.appendChild(d);
@@ -222,11 +626,21 @@ function buildProgress(c){
 }
 
 function showQuestion(index){
-  const q=questions[index];
-  document.getElementById('q-label').textContent=q.label;
-  document.getElementById('q-text').textContent=q.text;
+  const flow=FLOWS[mode];
+  const q=flow[index];
+  document.getElementById('q-label').textContent='Pergunta '+(index+1)+' de '+flow.length;
+  document.getElementById('q-text').textContent=q.text||q.label;
   const opts=document.getElementById('q-options');
   opts.innerHTML='';
+
+  const addOption=o=>{
+    const btn=document.createElement('button');
+    btn.className='ob';
+    btn.textContent=o;
+    btn.onclick=()=>selectOption(o);
+    if(answers[index]===o)btn.classList.add('selected');
+    opts.appendChild(btn);
+  };
 
   if(q.categories){
     q.categories.forEach(cat=>{
@@ -234,86 +648,152 @@ function showQuestion(index){
       catLabel.className='cat-label';
       catLabel.textContent=cat.label;
       opts.appendChild(catLabel);
-      cat.options.forEach(o=>{
-        const btn=document.createElement('button');
-        btn.className='ob';
-        btn.textContent=o;
-        btn.onclick=()=>selectOption(o);
-        opts.appendChild(btn);
-      });
+      cat.options.forEach(addOption);
     });
-  } else {
-    q.options.forEach(o=>{
-      const btn=document.createElement('button');
-      btn.className='ob';
-      btn.textContent=o;
-      btn.onclick=()=>selectOption(o);
-      opts.appendChild(btn);
-    });
+  }else{
+    q.options.forEach(addOption);
   }
 
-  document.getElementById('next-btn').disabled=true;
+  const next=document.getElementById('next-btn');
+  next.disabled=answers[index]===undefined;
+  next.textContent=(index===flow.length-1)?'Ver minha harmonização →':'Continuar';
   buildProgress(index);
-  answered=false;
   window.scrollTo(0,0);
 }
 
 function selectOption(val){
-  if(answered)return;
-  answered=true;
   answers[current]=val;
   document.querySelectorAll('.ob').forEach(b=>{
-    b.classList.toggle('selected', b.textContent===val);
+    b.classList.toggle('selected',b.textContent===val);
   });
   document.getElementById('next-btn').disabled=false;
 }
 
 function nextQuestion(){
   current++;
-  if(current>=questions.length){
-    showScreen('lead');
-  } else {
+  if(current>=FLOWS[mode].length){
+    finishQuiz();
+  }else{
     showQuestion(current);
   }
 }
 
-function getResult(){
-  const comida=(answers[1]||'').replace(/^[^\s]+ /,'');
-  const preferencia=(answers[2]||'').replace(/^[^\s]+ /,'');
-  const chave=comida+'|'+preferencia;
-  return harmonizacoes[chave] || fallbacks[preferencia] || fallbacks["Espumante"];
+/* ============================================================
+   RESULTADOS
+   ============================================================ */
+function resultadoVinho(){
+  const comida=strip(answers[1]);
+  const preferencia=strip(answers[2]);
+  const r=harmonizacoes[comida+'|'+preferencia]||fallbacks[preferencia]||fallbacks["Espumante"];
+  return {
+    tag:'Sua uva ideal',
+    icon:ICON[r.uva]||'🍷',
+    title:r.uva,
+    subtitle:'',
+    poem:r.poem,
+    rows:[
+      {icon:'🥂',label:'Ocasião',text:answers[0]||''},
+      {icon:'🍽️',label:'À mesa',text:comida}
+    ],
+    dicas:r.dicas
+  };
 }
 
-function submitLead(){
-  const nome=document.getElementById('f-nome').value.trim();
-  const whats=document.getElementById('f-whats').value.trim();
-  const result=getResult();
-  const body=new URLSearchParams();
-  body.append(FIELDS.nome,nome||'não informado');
-  body.append(FIELDS.whats,whats||'não informado');
-  body.append(FIELDS.resultado,result.uva);
-  fetch(FORM_URL,{method:'POST',body,mode:'no-cors'}).catch(()=>{});
-  showResult();
+function resultadoComida(){
+  const nome=answers[0];
+  const tipo={
+    "Um prato principal":'principal',
+    "Petiscos e entradas":'petisco',
+    "Sobremesa":'sobremesa',
+    "Algo leve ou vegetariano":'leve'
+  }[strip(answers[1])]||'principal';
+  const v=vinhos[nome];
+  const [prato,texto]=v[tipo];
+  const outras=Object.keys(TIPOS).filter(t=>t!==tipo).map(t=>v[t][0]);
+  return {
+    tag:'Seu prato ideal',
+    icon:ICON[nome]||'🍷',
+    title:prato,
+    subtitle:'para o seu '+nome,
+    poem:texto+' '+(nome==='Barbera'?'A':'O')+' '+nome+' é '+v.perfil.toLowerCase().replace(/\.$/,'')+'.',
+    rows:[
+      {icon:'🍷',label:'Seu vinho',text:nome},
+      {icon:'🥂',label:'Ocasião',text:answers[2]||''},
+      {icon:'🍴',label:'Outras ideias',text:outras.join(' · ')}
+    ],
+    dicas:['Temperatura ideal: '+v.temp,DICA_SERVICO[v.cat]],
+    receita:receitas[nome+'|'+tipo]||null
+  };
 }
 
 function showResult(){
-  const r=getResult();
-  const ocasiao=answers[0]||'';
-  const comida=(answers[1]||'').replace(/^[^\s]+ /,'');
-  const estacao=(answers[3]||'').replace(/^[^\s]+ /,'');
-  const ambiente=(answers[4]||'').replace(/^[^\s]+ /,'');
-
-  document.getElementById('res-icon').textContent=r.icon;
-  document.getElementById('res-grape').textContent=r.uva;
-  document.getElementById('res-poem').textContent=r.poem;
+  closeRecipe();
+  renderRecipe();
+  document.getElementById('res-icon').textContent=result.icon;
+  document.getElementById('res-tag').textContent=result.tag;
+  document.getElementById('res-grape').textContent=result.title;
+  document.getElementById('res-sub').textContent=result.subtitle;
+  document.getElementById('res-sub').style.display=result.subtitle?'block':'none';
+  document.getElementById('res-poem').textContent=result.poem;
 
   const det=document.getElementById('res-details');
-  det.innerHTML=`
-    <div class="detail-row"><span class="detail-icon">🥂</span><div><div class="detail-label">Ocasião</div><div class="detail-text">${ocasiao}</div></div></div>
-    <div class="detail-row"><span class="detail-icon">🍽️</span><div><div class="detail-label">À mesa</div><div class="detail-text">${comida}</div></div></div>
-    <div class="detail-row"><span class="detail-icon">💡</span><div><div class="detail-label">Dicas</div><div class="detail-text">${r.dicas.join(' · ')}</div></div></div>
-  `;
+  det.innerHTML='';
+  const rows=result.rows.concat([{icon:'💡',label:'Dicas',text:result.dicas.join(' · ')}]);
+  rows.forEach(r=>{
+    const row=document.createElement('div');
+    row.className='detail-row';
+    const ic=document.createElement('span');ic.className='detail-icon';ic.textContent=r.icon;
+    const box=document.createElement('div');
+    const lb=document.createElement('div');lb.className='detail-label';lb.textContent=r.label;
+    const tx=document.createElement('div');tx.className='detail-text';tx.textContent=r.text;
+    box.appendChild(lb);box.appendChild(tx);
+    row.appendChild(ic);row.appendChild(box);
+    det.appendChild(row);
+  });
   showScreen('result');
+}
+
+function renderRecipe(){
+  const btn=document.getElementById('recipe-btn');
+  const box=document.getElementById('recipe');
+  const r=result&&result.receita;
+  if(!r){btn.style.display='none';box.innerHTML='';return;}
+  btn.style.display='block';
+  const [titulo,serve,ing,prep]=r;
+  box.innerHTML='';
+  const h=document.createElement('div');h.className='recipe-title';h.textContent='Receita: '+titulo;
+  const sv=document.createElement('div');sv.className='recipe-serve';sv.textContent=serve;
+  box.appendChild(h);box.appendChild(sv);
+  const h1=document.createElement('h4');h1.textContent='Ingredientes';box.appendChild(h1);
+  let ul=document.createElement('ul');
+  box.appendChild(ul);
+  ing.split(';').forEach(item=>{
+    const m=item.match(/^([A-Za-zçãé ]+): (.+)$/);
+    let texto=item.trim();
+    if(m){
+      const sub=document.createElement('h4');sub.className='sub';sub.textContent=m[1];
+      if(!ul.children.length)box.removeChild(ul);
+      box.appendChild(sub);
+      ul=document.createElement('ul');
+      box.appendChild(ul);
+      texto=m[2];
+    }
+    const li=document.createElement('li');li.textContent=texto;ul.appendChild(li);
+  });
+  const h2=document.createElement('h4');h2.textContent='Modo de preparo';box.appendChild(h2);
+  const ol=document.createElement('ol');
+  prep.split('|').forEach(p=>{const li=document.createElement('li');li.textContent=p.trim();ol.appendChild(li);});
+  box.appendChild(ol);
+}
+function toggleRecipe(){
+  const box=document.getElementById('recipe');
+  const open=box.classList.toggle('open');
+  document.getElementById('recipe-btn').textContent=open?'Esconder receita':'Ver receita';
+  if(open)box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeRecipe(){
+  document.getElementById('recipe').classList.remove('open');
+  document.getElementById('recipe-btn').textContent='Ver receita';
 }
 
 function showScreen(id){
@@ -322,19 +802,30 @@ function showScreen(id){
   window.scrollTo(0,0);
 }
 
-function startQuiz(){showScreen('quiz');showQuestion(0);}
-function restart(){answers={};current=0;answered=false;showScreen('intro');}
+function startQuiz(m){
+  mode=m;answers={};current=0;result=null;
+  showScreen('quiz');
+  showQuestion(0);
+}
+function restart(){
+  answers={};current=0;result=null;
+  showScreen('intro');
+}
 
-function wrapText(ctx,text,x,y,maxWidth,lineHeight){
+/* ============================================================
+   CARD PARA DOWNLOAD (1080 x 1920)
+   ============================================================ */
+function wrapLines(ctx,text,maxW){
   const words=text.split(' ');
-  let line='',cy=y;
-  for(let n=0;n<words.length;n++){
-    const test=line+words[n]+' ';
-    if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,cy);line=words[n]+' ';cy+=lineHeight;}
-    else{line=test;}
+  const lines=[];
+  let line='';
+  for(const w of words){
+    const t=line?line+' '+w:w;
+    if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}
+    else{line=t;}
   }
-  ctx.fillText(line,x,cy);
-  return cy+lineHeight;
+  if(line)lines.push(line);
+  return lines;
 }
 
 function roundRect(ctx,x,y,w,h,r){
@@ -346,15 +837,14 @@ function roundRect(ctx,x,y,w,h,r){
 }
 
 function downloadCard(){
-  const r=getResult();
-  const ocasiao=answers[0]||'';
-  const comida=(answers[1]||'').replace(/^[^\s]+ /,'');
+  const r=result;
+  if(!r)return;
   const canvas=document.getElementById('card-canvas');
   const W=1080,H=1920;
   canvas.width=W;canvas.height=H;
   const ctx=canvas.getContext('2d');
 
-  // fundo creme claro
+  // fundo
   ctx.fillStyle='#F5EDE8';
   ctx.fillRect(0,0,W,H);
 
@@ -364,19 +854,17 @@ function downloadCard(){
   ctx.fillRect(0,H-16,W,16);
 
   // ornamentos laterais
-  ctx.fillStyle='#7B4A2D';
   ctx.globalAlpha=.06;
   ctx.fillRect(0,0,8,H);
   ctx.fillRect(W-8,0,8,H);
   ctx.globalAlpha=1;
 
   // logo
+  ctx.textAlign='center';
   ctx.fillStyle='#7B4A2D';
   ctx.font='italic 52px Georgia,serif';
-  ctx.textAlign='center';
   ctx.fillText('Bendita Taça',W/2,130);
 
-  // subtítulo
   ctx.fillStyle='#b08070';
   ctx.font='24px Arial,sans-serif';
   ctx.fillText('harmonização',W/2,172);
@@ -395,67 +883,85 @@ function downloadCard(){
   ctx.fillStyle='#b08070';
   ctx.font='22px Arial,sans-serif';
   ctx.letterSpacing='4px';
-  ctx.fillText('SUA UVA IDEAL',W/2,418);
+  ctx.fillText(r.tag.toUpperCase(),W/2,418);
   ctx.letterSpacing='0px';
 
-  // uva
+  // título (reduz a fonte se ficar muito longo)
   ctx.fillStyle='#3D2314';
-  ctx.font='italic 88px Georgia,serif';
-  ctx.fillText(r.uva,W/2,528);
+  let size=88,lines;
+  do{
+    ctx.font='italic '+size+'px Georgia,serif';
+    lines=wrapLines(ctx,r.title,900);
+    size-=4;
+  }while(lines.length>2&&size>48);
+  const lh=Math.round((size+4)*1.15);
+  let y=528;
+  lines.forEach((l,i)=>ctx.fillText(l,W/2,y+i*lh));
+  y+=(lines.length-1)*lh;
+
+  // subtítulo
+  if(r.subtitle){
+    y+=52;
+    ctx.fillStyle='#9a7060';
+    ctx.font='italic 34px Georgia,serif';
+    ctx.fillText(r.subtitle,W/2,y);
+  }
 
   // divisor 2
+  y+=28;
   ctx.fillStyle='#7B4A2D';
   ctx.globalAlpha=.25;
-  ctx.fillRect(W/2-40,556,80,1.5);
+  ctx.fillRect(W/2-40,y,80,1.5);
   ctx.globalAlpha=1;
 
-  // poema
+  // texto principal
+  y+=58;
   ctx.fillStyle='#4a3728';
   ctx.font='italic 32px Georgia,serif';
   ctx.textAlign='left';
-  let y=614;
-  y=wrapText(ctx,r.poem,80,y,920,52);
+  wrapLines(ctx,r.poem,920).forEach(l=>{ctx.fillText(l,80,y);y+=52;});
 
-  // caixa detalhes
-  y+=30;
+  // caixa de detalhes (altura calculada)
+  y+=10;
+  ctx.font='28px Georgia,serif';
+  const blocks=r.rows.map(row=>({label:row.label,lines:wrapLines(ctx,row.text,880)}));
+  let boxH=34;
+  blocks.forEach(b=>{boxH+=34+b.lines.length*36+22;});
+  boxH-=4;
   ctx.fillStyle='#EDE0D8';
-  roundRect(ctx,60,y,960,220,16);
+  roundRect(ctx,60,y,960,boxH,16);
   ctx.fill();
 
-  ctx.fillStyle='#b08070';
-  ctx.font='20px Arial,sans-serif';
-  ctx.textAlign='left';
-  ctx.fillText('OCASIÃO',90,y+44);
-  ctx.fillStyle='#3D2314';
-  ctx.font='28px Georgia,serif';
-  wrapText(ctx,ocasiao,90,y+78,880,36);
-
-  ctx.fillStyle='#b08070';
-  ctx.font='20px Arial,sans-serif';
-  ctx.fillText('À MESA',90,y+136);
-  ctx.fillStyle='#3D2314';
-  ctx.font='28px Georgia,serif';
-  ctx.fillText(comida,90,y+170);
+  let by=y+44;
+  blocks.forEach(b=>{
+    ctx.fillStyle='#b08070';
+    ctx.font='20px Arial,sans-serif';
+    ctx.fillText(b.label.toUpperCase(),90,by);
+    ctx.fillStyle='#3D2314';
+    ctx.font='28px Georgia,serif';
+    b.lines.forEach((l,i)=>ctx.fillText(l,90,by+36+i*36));
+    by+=34+b.lines.length*36+22;
+  });
+  y+=boxH+54;
 
   // dicas
-  y+=244;
   ctx.fillStyle='#b08070';
   ctx.font='20px Arial,sans-serif';
-  ctx.textAlign='left';
-  ctx.fillText('DICAS',80,y+10);
+  ctx.fillText('DICAS',80,y);
   ctx.fillStyle='#4a3728';
   ctx.font='26px Georgia,serif';
-  r.dicas.forEach((d,i)=>{
-    ctx.fillText('· '+d,80,y+46+(i*40));
+  let dy=y+40;
+  r.dicas.forEach(d=>{
+    wrapLines(ctx,'· '+d,920).forEach(l=>{ctx.fillText(l,80,dy);dy+=38;});
+    dy+=4;
   });
 
-  // footer
-  y+=200;
+  // rodapé
   ctx.fillStyle='#c0a898';
   ctx.fillRect(60,H-160,960,1);
+  ctx.textAlign='center';
   ctx.fillStyle='#9a7060';
   ctx.font='28px Arial,sans-serif';
-  ctx.textAlign='center';
   ctx.fillText('@bendita_taca',W/2,H-108);
   ctx.fillStyle='#b08878';
   ctx.font='22px Arial,sans-serif';
@@ -466,9 +972,6 @@ function downloadCard(){
   link.href=canvas.toDataURL('image/png');
   link.click();
 }
-
-function startQuiz(){showScreen('quiz');showQuestion(0);}
-function restart(){answers={};current=0;answered=false;showScreen('intro');}
 </script>
 </body>
 </html>
